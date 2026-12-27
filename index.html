@@ -29,7 +29,7 @@
         color: var(--ink);
         background: #ffffff;
         width: 100%;
-        max-width: 1240px;
+        max-width: 100%;
         margin: 0 auto;
         display: block;
         position: relative;
@@ -50,10 +50,11 @@
       }
 
 
-      /* Banner superior discreto */
+      /* Banner superior ampliado (ancho completo) */
       #rh-site .top-banner {
         width: 100%;
-        height: 112px;
+        max-width: none;
+        height: 168px;
         overflow: hidden;
         border-bottom: 1px solid #e6e6e6;
         background: #f4f4f4;
@@ -63,13 +64,13 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
-        object-position: center 48%;
+        object-position: center 50%;
         display: block;
       }
 
       @media (max-width: 800px) {
         #rh-site .top-banner {
-          height: 82px;
+          height: 118px;
         }
       }
 
