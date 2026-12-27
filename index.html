@@ -15,9 +15,7 @@
         width: 100%;
         max-width: 100%;
         background: #ffffff;
-        overflow-x: clip;
-        overflow-y: auto;
-        -webkit-overflow-scrolling: touch;
+        overflow-x: hidden;
       }
 
       #rh-site {
@@ -34,6 +32,7 @@
         max-width: 1240px;
         margin: 0 auto;
         display: block;
+        position: relative;
       }
 
       #rh-site * {
@@ -60,8 +59,7 @@
         padding: 0 24px;
         border-bottom: 1px solid #ededed;
         background: #ffffff;
-        position: sticky;
-        top: 0;
+        position: relative;
         z-index: 50;
       }
 
@@ -163,36 +161,32 @@
         margin: 0;
       }
 
-      /* Grid de botones editoriales en blanco y negro */
+      /* Grid de botones editoriales en blanco y negro (3 en una misma línea) */
       #rh-site .bento-grid {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 14px;
-        margin-top: 16px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 14px;
+        width: 100%;
       }
 
       #rh-site .bento-card {
         position: relative;
-        aspect-ratio: 1 / 1;
+        aspect-ratio: 4 / 3;
+        min-height: 120px;
         width: 100%;
         display: flex;
         flex-direction: column;
         justify-content: flex-start;
         align-items: flex-start;
-        padding: 16px;
-        border-radius: 14px;
+        padding: 11px;
+        border-radius: 12px;
         overflow: hidden;
         background: #111111;
         border: 1px solid #222222;
         cursor: pointer;
         text-align: left;
         transition: transform 0.2s ease, border-color 0.2s ease;
-      }
-
-      #rh-site .bento-card-wide {
-        grid-column: 1 / -1;
-        aspect-ratio: 16 / 6;
-        min-height: 190px;
       }
 
       #rh-site .bento-card:hover {
@@ -214,7 +208,7 @@
 
       #rh-site .bento-card:hover .bento-photo {
         transform: scale(1.03);
-        filter: grayscale(35%) contrast(1.08);
+        filter: grayscale(100%) contrast(1.16);
       }
 
       #rh-site .bento-card::after {
@@ -230,24 +224,36 @@
         z-index: 1;
         display: inline-flex;
         align-items: center;
-        padding: 7px 12px;
-        border-radius: 8px;
+        padding: 5px 10px;
+        border-radius: 7px;
         background: rgba(20, 20, 20, 0.76);
         border: 1px solid rgba(255, 255, 255, 0.28);
         color: #ffffff;
-        font: 700 12px var(--font-heading);
+        font: 700 11px var(--font-heading);
         letter-spacing: 0.02em;
         backdrop-filter: blur(4px);
       }
 
       #rh-site .bento-links {
-        margin: 14px 0 0;
+        margin: 28px 0 0;
         padding: 10px 0;
         border-top: 1px solid #e6e6e6;
         border-bottom: 1px solid #e6e6e6;
+        font-family: var(--font-body);
+        font-size: 11px;
+        font-weight: 400;
+        line-height: 1.55;
+        color: #666666;
+      }
+
+      #rh-site .bento-links .contact-link {
         font-size: 11px;
         line-height: 1.55;
         color: #666666;
+      }
+
+      #rh-site .bento-links .contact-link:hover {
+        color: var(--red);
       }
 
       /* Apartado: Inicie una consulta */
@@ -359,7 +365,9 @@
 
       #rh-site .consult-note {
         margin: 10px 0 0;
+        font-family: var(--font-body);
         font-size: 11px;
+        font-weight: 400;
         line-height: 1.55;
         color: #666666;
       }
@@ -682,14 +690,14 @@
 
       /* Menú desplegable de correo */
       #rh-mail-backdrop {
-        position: fixed;
+        position: absolute;
         inset: 0;
         background: rgba(0, 0, 0, 0.55);
         display: none;
         align-items: flex-end;
         justify-content: center;
         z-index: 9999;
-        padding: 12px;
+        padding: 12px 12px 24px;
       }
 
       #rh-mail-backdrop.is-open {
@@ -823,11 +831,17 @@
           font-size: 10.5px;
         }
         #rh-site .bento-grid {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 8px;
         }
-        #rh-site .bento-card-wide {
-          aspect-ratio: 16 / 9;
-          min-height: 150px;
+        #rh-site .bento-card {
+          aspect-ratio: 1 / 1;
+          min-height: 92px;
+          padding: 8px;
+        }
+        #rh-site .bento-pill {
+          font-size: 10px;
+          padding: 4px 7px;
         }
         #rh-site .prediag-grid {
           grid-template-columns: 1fr;
@@ -868,7 +882,7 @@
           <button type="button" class="nav-btn" data-view-target="areas">Áreas de litigio</button>
           <button type="button" class="nav-btn" data-view-target="servicios">Servicios corporativos</button>
           <button type="button" class="nav-btn" data-view-target="sector-publico">Sector público</button>
-          <button type="button" class="nav-btn" data-view-target="proceso">¿Cómo trabajamos?</button>
+          <button type="button" class="nav-btn" data-view-target="proceso">Forma de trabajo</button>
           <button type="button" class="nav-btn" data-view-target="pagos">Pagos</button>
         </nav>
       </header>
@@ -885,8 +899,8 @@
                 </p>
 
                 <div class="bento-grid" aria-label="Secciones del despacho">
-                  <button type="button" class="bento-card bento-card-wide" data-view-target="areas">
-                    <img class="bento-photo" src="https://images.unsplash.com/photo-1589994965851-a8f479c573a9?auto=format&fit=crop&w=1200&q=75" alt="Sala de audiencias y recinto judicial" loading="lazy">
+                  <button type="button" class="bento-card" data-view-target="areas">
+                    <img class="bento-photo" src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=1200&q=75" alt="Juzgado y tribunal en blanco y negro" loading="lazy">
                     <span class="bento-pill">Áreas de litigio</span>
                   </button>
 
@@ -896,14 +910,14 @@
                   </button>
 
                   <button type="button" class="bento-card" data-view-target="sector-publico">
-                    <img class="bento-photo" src="https://images.unsplash.com/photo-1518105779142-d975f22f1b0a?auto=format&fit=crop&w=600&q=70" alt="Arquitectura gubernamental mexicana" loading="lazy">
+                    <img class="bento-photo" src="https://images.unsplash.com/photo-1555848962-6e79363ec58f?auto=format&fit=crop&w=800&q=75" alt="Arquitectura gubernamental en blanco y negro" loading="lazy">
                     <span class="bento-pill">Sector público</span>
                   </button>
                 </div>
 
                 <p class="bento-links">
                   Consulta nuestra forma de trabajo y pagos a través de los siguientes enlaces:
-                  <button type="button" class="contact-link" data-view-target="proceso">¿Cómo trabajamos?</button>
+                  <button type="button" class="contact-link" data-view-target="proceso">Forma de trabajo</button>
                   |
                   <button type="button" class="contact-link" data-view-target="pagos">Pagos</button>
                 </p>
@@ -1180,14 +1194,14 @@
           </section>
         </div>
 
-        <!-- VISTA 5: ¿CÓMO TRABAJAMOS? -->
+        <!-- VISTA 5: FORMA DE TRABAJO -->
         <div class="rh-view" id="view-proceso">
           <section class="practice">
             <div class="wrap">
               <div class="view-topbar">
                 <button type="button" class="back-btn" data-view-target="inicio">← Volver al inicio</button>
               </div>
-              <h2 class="section-title">¿Cómo trabajamos?</h2>
+              <h2 class="section-title">Forma de trabajo</h2>
               <p class="section-sub">Privilegiando la eficiencia, prestamos servicios de la siguiente manera:</p>
               <div class="grid grid-3">
                 <article class="card">
