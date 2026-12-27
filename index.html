@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Ramírez Hoyo Abogados y Asociados®️</title>
+    <meta name="description" content="Soluciones legales a personas físicas y morales. Ramírez Hoyo Abogados y Asociados, Pachuca de Soto, Hidalgo.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        max-width: 100%;
+        background: #ffffff;
+        overflow-x: clip;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      #rh-site {
+        --red: #FF2602;
+        --ink: #111111;
+        --muted: #5f5f5f;
+        --line: #e5e5e5;
+        --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Inter, Arial, sans-serif;
+        --font-heading: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", Montserrat, Arial, sans-serif;
+        font-family: var(--font-body);
+        color: var(--ink);
+        background: #ffffff;
+        width: 100%;
+        max-width: 1240px;
+        margin: 0 auto;
+        display: block;
+      }
+
+      #rh-site * {
+        box-sizing: border-box;
+      }
+
+      #rh-site a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      #rh-site .wrap {
+        width: min(1120px, calc(100% - 52px));
+        margin: 0 auto;
+      }
+
+      /* Navegación superior */
+      #rh-site .nav {
+        min-height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 16px;
+        padding: 0 24px;
+        border-bottom: 1px solid #ededed;
+        background: #ffffff;
+        position: sticky;
+        top: 0;
+        z-index: 50;
+      }
+
+      #rh-site .navlinks {
+        display: flex;
+        align-items: center;
+        gap: clamp(10px, 1.8vw, 22px);
+        font: 600 11.5px var(--font-heading);
+        color: #111111;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+
+      #rh-site .nav-btn {
+        background: none;
+        border: 0;
+        border-bottom: 2px solid transparent;
+        padding: 10px 0;
+        font: inherit;
+        color: #444444;
+        cursor: pointer;
+        transition: color 0.15s ease, border-color 0.15s ease;
+      }
+
+      #rh-site .nav-btn:hover,
+      #rh-site .nav-btn.is-active {
+        color: #111111;
+        border-color: var(--red);
+      }
+
+      /* Sistema de vistas (SPA) */
+      #rh-site .rh-view {
+        display: none;
+        animation: rhFadeIn 0.2s ease;
+      }
+
+      #rh-site .rh-view.is-active {
+        display: block;
+      }
+
+      @keyframes rhFadeIn {
+        from { opacity: 0; transform: translateY(3px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      #rh-site .view-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+
+      #rh-site .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #ffffff;
+        border: 1px solid #111111;
+        color: #111111;
+        padding: 8px 14px;
+        font: 700 11px var(--font-heading);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+
+      #rh-site .back-btn:hover {
+        background: #111111;
+        color: #ffffff;
+      }
+
+      /* Tipografía y encabezados */
+      #rh-site h1, #rh-site h2, #rh-site h3 {
+        font-family: var(--font-heading);
+        margin: 0;
+        font-weight: 700;
+        color: #111111;
+      }
+
+      #rh-site .copy h2, #rh-site .section-title, #rh-site .ctainner h2, #rh-site .consult-title {
+        font-size: 26px;
+        line-height: 1.18;
+        letter-spacing: -0.025em;
+        text-transform: uppercase;
+        margin: 0 0 8px;
+      }
+
+      #rh-site .section {
+        padding: 18px 0 12px;
+        background: #ffffff;
+      }
+
+      #rh-site .copy p {
+        font-size: 14px;
+        line-height: 1.6;
+        color: #444444;
+        margin: 0;
+      }
+
+      /* Grid de botones editoriales en blanco y negro */
+      #rh-site .bento-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 16px;
+      }
+
+      #rh-site .bento-card {
+        position: relative;
+        aspect-ratio: 1 / 1;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+        padding: 16px;
+        border-radius: 14px;
+        overflow: hidden;
+        background: #111111;
+        border: 1px solid #222222;
+        cursor: pointer;
+        text-align: left;
+        transition: transform 0.2s ease, border-color 0.2s ease;
+      }
+
+      #rh-site .bento-card-wide {
+        grid-column: 1 / -1;
+        aspect-ratio: 16 / 6;
+        min-height: 190px;
+      }
+
+      #rh-site .bento-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--red);
+      }
+
+      #rh-site .bento-card .bento-photo {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(100%) contrast(1.08);
+        opacity: 0.78;
+        pointer-events: none;
+        transition: transform 0.3s ease, filter 0.3s ease;
+      }
+
+      #rh-site .bento-card:hover .bento-photo {
+        transform: scale(1.03);
+        filter: grayscale(35%) contrast(1.08);
+      }
+
+      #rh-site .bento-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0.32) 0%, rgba(0, 0, 0, 0.62) 100%);
+        pointer-events: none;
+      }
+
+      #rh-site .bento-pill {
+        position: relative;
+        z-index: 1;
+        display: inline-flex;
+        align-items: center;
+        padding: 7px 12px;
+        border-radius: 8px;
+        background: rgba(20, 20, 20, 0.76);
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        color: #ffffff;
+        font: 700 12px var(--font-heading);
+        letter-spacing: 0.02em;
+        backdrop-filter: blur(4px);
+      }
+
+      #rh-site .bento-links {
+        margin: 14px 0 0;
+        padding: 10px 0;
+        border-top: 1px solid #e6e6e6;
+        border-bottom: 1px solid #e6e6e6;
+        font-size: 11px;
+        line-height: 1.55;
+        color: #666666;
+      }
+
+      /* Apartado: Inicie una consulta */
+      #rh-site .consult-box {
+        padding: 14px 0;
+        background: #ffffff;
+      }
+
+      #rh-site .consult-sub {
+        font-size: 14px;
+        line-height: 1.6;
+        color: #444444;
+        margin: 0 0 12px;
+      }
+
+      #rh-site .prediag-form {
+        border-top: 1px solid #e6e6e6;
+        border-bottom: 1px solid #e6e6e6;
+        padding: 14px 0 16px;
+        background: #ffffff;
+      }
+
+      #rh-site .prediag-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 14px;
+      }
+
+      #rh-site .prediag-field {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      #rh-site .prediag-field-full {
+        grid-column: 1 / -1;
+      }
+
+      #rh-site .prediag-field label {
+        font: 700 11px var(--font-heading);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #111111;
+      }
+
+      #rh-site .prediag-input,
+      #rh-site .prediag-select,
+      #rh-site .prediag-textarea {
+        width: 100%;
+        border: 1px solid #cfcfcf;
+        background: #ffffff;
+        color: #111111;
+        font-family: var(--font-body);
+        font-size: 14px;
+        padding: 10px 12px;
+        border-radius: 0;
+        outline: none;
+        transition: border-color 0.15s ease;
+      }
+
+      #rh-site .prediag-input:focus,
+      #rh-site .prediag-select:focus,
+      #rh-site .prediag-textarea:focus {
+        border-color: #111111;
+      }
+
+      #rh-site .prediag-textarea {
+        min-height: 82px;
+        resize: vertical;
+        line-height: 1.5;
+      }
+
+      #rh-site .consult-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      #rh-site .btn-static {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: #111111;
+        color: #ffffff !important;
+        padding: 12px 17px;
+        font: 700 11px var(--font-heading);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        border: 1px solid #111111;
+        cursor: pointer;
+      }
+
+      #rh-site .btn-static .whatsapp-icon {
+        stroke: #25D366;
+      }
+
+      #rh-site .prediag-error {
+        margin-top: 8px;
+        font-size: 12px;
+        color: var(--red);
+        display: none;
+      }
+
+      #rh-site .prediag-error.is-visible {
+        display: block;
+      }
+
+      #rh-site .consult-note {
+        margin: 10px 0 0;
+        font-size: 11px;
+        line-height: 1.55;
+        color: #666666;
+      }
+
+      /* Secciones internas en cuadrícula */
+      #rh-site .practice {
+        background: #ffffff;
+        padding: 20px 0 20px;
+      }
+
+      #rh-site .section-sub {
+        color: #555555;
+        font-size: 14px;
+        line-height: 1.6;
+        margin: 0 0 14px;
+        max-width: 720px;
+      }
+
+      #rh-site .grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        border-top: 1px solid #e6e6e6;
+      }
+
+      #rh-site .grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      #rh-site .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      #rh-site .card {
+        border-right: 1px solid #dedede;
+        border-bottom: 1px solid #dedede;
+        padding: 14px 16px;
+        min-height: 132px;
+        background: #ffffff;
+      }
+
+      #rh-site .card:nth-child(4n) {
+        border-right: 0;
+      }
+
+      #rh-site .grid-3 .card:nth-child(4n) {
+        border-right: 1px solid #dedede;
+      }
+
+      #rh-site .grid-3 .card:nth-child(3n) {
+        border-right: 0;
+      }
+
+      #rh-site .grid-2 .card:nth-child(4n),
+      #rh-site .grid-2 .card:nth-child(3n) {
+        border-right: 1px solid #dedede;
+      }
+
+      #rh-site .grid-2 .card:nth-child(2n) {
+        border-right: 0;
+      }
+
+      #rh-site .area-icon {
+        display: flex;
+        width: 38px;
+        height: 38px;
+        margin: 0 0 8px;
+        color: #111111;
+        align-items: center;
+        justify-content: flex-start;
+        transition: color 0.2s ease;
+      }
+
+      #rh-site .area-icon svg {
+        width: 34px;
+        height: 34px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2.3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      #rh-site .card:hover .area-icon {
+        color: var(--red);
+      }
+
+      #rh-site .num {
+        font: 700 11px var(--font-heading);
+        color: var(--red);
+        letter-spacing: 0.15em;
+      }
+
+      #rh-site .card h3 {
+        font-size: 16px;
+        line-height: 1.3;
+        margin: 5px 0 4px;
+        letter-spacing: -0.015em;
+      }
+
+      #rh-site .card p {
+        font-size: 14px;
+        line-height: 1.6;
+        color: #555555;
+        margin: 0;
+      }
+
+      /* Formas de pago */
+      #rh-site .pay-meta {
+        margin: 10px 0 14px;
+        display: grid;
+        gap: 4px;
+        font-size: 13.5px;
+        line-height: 1.5;
+        color: #333333;
+      }
+
+      #rh-site .pay-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      #rh-site .pay-note {
+        margin-top: 12px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid #e5e5e5;
+        font-size: 11px;
+        line-height: 1.55;
+        color: #666666;
+      }
+
+      #rh-site .pay-note p {
+        margin: 0;
+      }
+
+      /* Contacto (solo en la vista principal, pegado al pie de redes sociales) */
+      #rh-site .contact {
+        padding: 14px 0 16px;
+        background: #ffffff;
+        border-top: 1px solid #ededed;
+      }
+
+      #rh-site .contactlist {
+        display: grid;
+        gap: 6px;
+      }
+
+      #rh-site .contactitem {
+        border-bottom: 1px solid var(--line);
+        padding: 0 0 6px;
+      }
+
+      #rh-site .contactitem:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+      }
+
+      #rh-site .contactitem b {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font: 700 11px var(--font-heading);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #111111;
+        margin-bottom: 3px;
+      }
+
+      #rh-site .contact-icon {
+        width: 17px;
+        height: 17px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 17px;
+        color: #111111;
+      }
+
+      #rh-site .contact-icon svg {
+        width: 17px;
+        height: 17px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      #rh-site .contactitem p {
+        font-size: 14px;
+        line-height: 1.6;
+        color: #444444;
+        margin: 0;
+      }
+
+      #rh-site .contact-link {
+        color: #111111;
+        border-bottom: 1px solid transparent;
+        background: none;
+        border-top: 0;
+        border-left: 0;
+        border-right: 0;
+        padding: 0;
+        font: inherit;
+        cursor: pointer;
+      }
+
+      #rh-site .contact-link:hover {
+        color: var(--red);
+        border-bottom-color: var(--red);
+      }
+
+      /* Pie de página: Redes sociales en todas las vistas */
+      #rh-site .cta {
+        padding: 14px 0;
+        background: #e9e9e9;
+        border-top: 1px solid #eeeeee;
+        border-bottom: 1px solid #eeeeee;
+      }
+
+      #rh-site .ctainner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+      }
+
+      #rh-site .footer {
+        padding: 14px 0 18px;
+        background: #f7f7f7;
+      }
+
+      #rh-site .footertop {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #dddddd;
+      }
+
+      #rh-site .socials {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 18px;
+      }
+
+      #rh-site .socials a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        color: #111111;
+        transition: color 0.2s ease, transform 0.2s ease;
+      }
+
+      #rh-site .socials svg {
+        width: 21px;
+        height: 21px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      #rh-site .socials svg .fill {
+        fill: currentColor;
+        stroke: none;
+      }
+
+      #rh-site .socials a:hover {
+        color: var(--red);
+        transform: translateY(-1px);
+      }
+
+      #rh-site .legal {
+        font-size: 11px;
+        line-height: 1.55;
+        color: #666666;
+        text-align: left;
+        padding-top: 8px;
+      }
+
+      #rh-site .copyright {
+        margin-bottom: 4px;
+        color: #444444;
+        font-weight: 600;
+      }
+
+      #rh-site details.privacy-box {
+        margin-top: 6px;
+      }
+
+      #rh-site details.privacy-box summary {
+        list-style: none;
+        cursor: pointer;
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 700;
+        color: #111111;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      #rh-site details.privacy-box summary:hover {
+        color: var(--red);
+      }
+
+      #rh-site details.privacy-box .privacy-text {
+        margin-top: 6px;
+        font-size: 11px;
+        line-height: 1.55;
+        color: #555555;
+      }
+
+      /* Menú desplegable de correo */
+      #rh-mail-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+        display: none;
+        align-items: flex-end;
+        justify-content: center;
+        z-index: 9999;
+        padding: 12px;
+      }
+
+      #rh-mail-backdrop.is-open {
+        display: flex;
+      }
+
+      #rh-mail-sheet {
+        width: min(500px, 100%);
+        background: #232426;
+        color: #f3f4f6;
+        border-radius: 24px;
+        padding: 10px 18px 18px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+        font-family: var(--font-body);
+      }
+
+      #rh-mail-handle {
+        width: 44px;
+        height: 4px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.32);
+        margin: 0 auto 14px;
+      }
+
+      #rh-mail-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 14px;
+      }
+
+      #rh-mail-title {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 600;
+        color: #ffffff;
+      }
+
+      #rh-mail-close {
+        background: transparent;
+        border: 0;
+        color: #cbd5e1;
+        font-size: 20px;
+        line-height: 1;
+        cursor: pointer;
+        padding: 4px 8px;
+      }
+
+      #rh-mail-options {
+        display: grid;
+        gap: 10px;
+      }
+
+      .rh-mail-option {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        background: #2d2f33;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 18px;
+        padding: 14px 16px;
+        color: #ffffff;
+      }
+
+      .rh-mail-badge {
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        background: #ffffff;
+        display: grid;
+        place-items: center;
+        flex: 0 0 46px;
+      }
+
+      .rh-mail-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        flex: 1;
+      }
+
+      .rh-mail-name {
+        font-size: 16px;
+        font-weight: 600;
+        color: #ffffff;
+      }
+
+      .rh-mail-sub {
+        font-size: 13px;
+        color: #b8bec6;
+      }
+
+      .rh-mail-chevron {
+        color: #9ca3af;
+        font-size: 20px;
+      }
+
+      #rh-mail-pref {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 16px;
+        padding-top: 6px;
+        font-size: 14px;
+        color: #e5e7eb;
+        cursor: pointer;
+      }
+
+      #rh-mail-pref input {
+        width: 44px;
+        height: 24px;
+        accent-color: #2563eb;
+        cursor: pointer;
+      }
+
+      /* Responsivo */
+      @media (max-width: 800px) {
+        #rh-site .wrap {
+          width: calc(100% - 36px);
+        }
+        #rh-site .nav {
+          min-height: 48px;
+          padding: 6px 14px;
+          justify-content: center;
+        }
+        #rh-site .navlinks {
+          width: 100%;
+          justify-content: flex-start;
+          gap: 14px;
+          font-size: 10.5px;
+        }
+        #rh-site .bento-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        #rh-site .bento-card-wide {
+          aspect-ratio: 16 / 9;
+          min-height: 150px;
+        }
+        #rh-site .prediag-grid {
+          grid-template-columns: 1fr;
+        }
+        #rh-site .grid, #rh-site .grid-3, #rh-site .grid-2 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        #rh-site .card:nth-child(4n), #rh-site .grid-3 .card:nth-child(3n) {
+          border-right: 1px solid #dedede;
+        }
+        #rh-site .card:nth-child(2n) {
+          border-right: 0;
+        }
+        #rh-site .ctainner, #rh-site .footertop {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+
+      @media (max-width: 560px) {
+        #rh-site .grid-2 {
+          grid-template-columns: 1fr;
+        }
+        #rh-site .grid-2 .card {
+          border-right: 0;
+        }
+        #rh-site .copy h2, #rh-site .section-title, #rh-site .ctainner h2, #rh-site .consult-title {
+          font-size: 23px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="rh-site">
+      <header class="nav wrap">
+        <nav class="navlinks" aria-label="Navegación principal">
+          <button type="button" class="nav-btn is-active" data-view-target="inicio">Inicio</button>
+          <button type="button" class="nav-btn" data-view-target="areas">Áreas de litigio</button>
+          <button type="button" class="nav-btn" data-view-target="servicios">Servicios corporativos</button>
+          <button type="button" class="nav-btn" data-view-target="sector-publico">Sector público</button>
+          <button type="button" class="nav-btn" data-view-target="proceso">¿Cómo trabajamos?</button>
+          <button type="button" class="nav-btn" data-view-target="pagos">Pagos</button>
+        </nav>
+      </header>
+
+      <main class="rh-views">
+        <!-- VISTA 1: PRINCIPAL -->
+        <div class="rh-view is-active" id="view-inicio">
+          <section class="section">
+            <div class="wrap">
+              <div class="copy">
+                <h2>¿Quiénes somos?</h2>
+                <p>
+                  Somos un despacho jurídico enfocado en brindar soluciones legales a personas físicas y morales.
+                </p>
+
+                <div class="bento-grid" aria-label="Secciones del despacho">
+                  <button type="button" class="bento-card bento-card-wide" data-view-target="areas">
+                    <img class="bento-photo" src="https://images.unsplash.com/photo-1589994965851-a8f479c573a9?auto=format&fit=crop&w=1200&q=75" alt="Sala de audiencias y recinto judicial" loading="lazy">
+                    <span class="bento-pill">Áreas de litigio</span>
+                  </button>
+
+                  <button type="button" class="bento-card" data-view-target="servicios">
+                    <img class="bento-photo" src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=70" alt="Arquitectura corporativa" loading="lazy">
+                    <span class="bento-pill">Servicios corporativos</span>
+                  </button>
+
+                  <button type="button" class="bento-card" data-view-target="sector-publico">
+                    <img class="bento-photo" src="https://images.unsplash.com/photo-1518105779142-d975f22f1b0a?auto=format&fit=crop&w=600&q=70" alt="Arquitectura gubernamental mexicana" loading="lazy">
+                    <span class="bento-pill">Sector público</span>
+                  </button>
+                </div>
+
+                <p class="bento-links">
+                  Consulta nuestra forma de trabajo y pagos a través de los siguientes enlaces:
+                  <button type="button" class="contact-link" data-view-target="proceso">¿Cómo trabajamos?</button>
+                  |
+                  <button type="button" class="contact-link" data-view-target="pagos">Pagos</button>
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section class="consult-box" id="rh-consulta">
+            <div class="wrap">
+              <h2 class="consult-title">Inicie una consulta</h2>
+              <p class="consult-sub">Solicite asesoría, con gusto le atenderemos.</p>
+
+              <form class="prediag-form" id="rh-prediag-form" novalidate>
+                <div class="prediag-grid">
+                  <div class="prediag-field">
+                    <label for="rh-nombre">Nombre completo:</label>
+                    <input class="prediag-input" id="rh-nombre" name="nombre" type="text" placeholder="Ej. Ana María López Pérez" required>
+                  </div>
+
+                  <div class="prediag-field">
+                    <label for="rh-telefono">Teléfono (WhatsApp):</label>
+                    <input class="prediag-input" id="rh-telefono" name="telefono" type="tel" placeholder="Ej. 771 000 0000" required>
+                  </div>
+
+                  <div class="prediag-field prediag-field-full">
+                    <label for="rh-materia">Materia:</label>
+                    <select class="prediag-select" id="rh-materia" name="materia" required>
+                      <option value="" selected disabled>Seleccione una materia</option>
+                      <option value="Civil">Civil</option>
+                      <option value="Penal">Penal</option>
+                      <option value="Administrativa">Administrativa</option>
+                      <option value="Familiar">Familiar</option>
+                      <option value="Responsabilidades Administrativas">Responsabilidades Administrativas</option>
+                      <option value="Amparo">Amparo</option>
+                      <option value="Mercantil">Mercantil</option>
+                      <option value="Laboral">Laboral</option>
+                      <option value="Fiscal">Fiscal</option>
+                      <option value="Constitucional">Constitucional</option>
+                      <option value="Agrario">Agrario</option>
+                      <option value="Electoral">Electoral</option>
+                      <option value="Ambiental">Ambiental</option>
+                      <option value="Internacional Público">Internacional Público</option>
+                      <option value="Aduanero">Aduanero</option>
+                      <option value="Propiedad Intelectual">Propiedad Intelectual</option>
+                      <option value="Derechos de Autor">Derechos de Autor</option>
+                      <option value="Concursal">Concursal</option>
+                      <option value="Consumidor">Consumidor</option>
+                      <option value="Competencia Económica">Competencia Económica</option>
+                      <option value="Energético">Energético</option>
+                      <option value="Minero">Minero</option>
+                      <option value="Telecomunicaciones">Telecomunicaciones</option>
+                      <option value="Militar">Militar</option>
+                      <option value="Sanitario">Sanitario</option>
+                      <option value="Migratorio">Migratorio</option>
+                      <option value="Marítimo">Marítimo</option>
+                      <option value="Aeronáutico">Aeronáutico</option>
+                      <option value="Seguridad Social">Seguridad Social</option>
+                      <option value="Derechos Humanos">Derechos Humanos</option>
+                    </select>
+                  </div>
+
+                  <div class="prediag-field prediag-field-full">
+                    <label for="rh-resumen">Resumen del asunto:</label>
+                    <textarea class="prediag-textarea" id="rh-resumen" name="resumen" placeholder="Describa brevemente su situación legal..." required></textarea>
+                  </div>
+                </div>
+
+                <p class="prediag-error" id="rh-prediag-error" role="alert">
+                  Por favor complete nombre completo, teléfono (WhatsApp), materia y resumen del asunto.
+                </p>
+
+                <div class="consult-actions">
+                  <button type="submit" class="btn-static" id="rh-enviar-whatsapp">
+                    <svg class="whatsapp-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" style="display:inline-block; flex:none; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;">
+                      <path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L3.5 20l1.1-4.4a8.2 8.2 0 1 1 15.6-3.9Z"/>
+                      <path d="M8.2 7.9c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.8 1.9c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.4 0 .6.5.9 1.3 1.7 2.2 2.2.2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.3.4.5 0 .3-.2 1.3-.8 1.8-.5.5-1.2.7-1.8.6-1-.2-2.3-.8-3.7-2-1.2-1-2-2.3-2.3-3.2-.3-.9 0-1.8.4-2.3Z"/>
+                    </svg>
+                    Enviar por WhatsApp
+                  </button>
+
+                  <a class="btn-static" href="https://link.mercadopago.com.mx/ramirezhoyo" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" style="display:inline-block; flex:none; fill:none; stroke:#FF2602; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;">
+                      <rect x="2.5" y="5" width="19" height="14" rx="2"/>
+                      <path d="M2.5 10h19"/>
+                      <path d="M6.5 15h4"/>
+                    </svg>
+                    PAGAR CON MERCADO PAGO
+                  </a>
+
+                  <button type="button" class="btn-static" data-view-target="pagos">
+                    <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false" style="display:inline-block; flex:none; fill:none; stroke:#FF2602; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round;">
+                      <path d="M5 12h14"/>
+                      <path d="m13 6 6 6-6 6"/>
+                    </svg>
+                    IR A FORMAS DE PAGO
+                  </button>
+                </div>
+              </form>
+
+              <p class="consult-note">
+                El cliente al enviar el formulario será atendido a través de la aplicación de WhatsApp, por un abogado que lo guiará en el proceso de pago para la prestación del servicio de asesoría jurídica.
+              </p>
+            </div>
+          </section>
+
+          <!-- Contacto solo en la vista principal -->
+          <section class="contact" id="rh-contacto">
+            <div class="wrap">
+              <h2 class="section-title">Contacto y ubicación</h2>
+              <div class="contactlist">
+                <div class="contactitem">
+                  <b><span class="contact-icon"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5.5 9.5V21h13V9.5M9 21v-7h6v7"></path></svg></span>Oficina</b>
+                  <p>Calle José María Morelos y Pavón, 601-G, Despacho 01, Colonia Centro, C.P. 42000, Pachuca de Soto, Hidalgo.</p>
+                </div>
+                <div class="contactitem">
+                  <b><span class="contact-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3.5 2"></path></svg></span>Horario de atención</b>
+                  <p>Lunes a viernes, de 8:00 a.m. a 4:00 p.m.</p>
+                </div>
+                <div class="contactitem">
+                  <b><span class="contact-icon"><svg viewBox="0 0 24 24"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L3.5 20l1.1-4.4a8.2 8.2 0 1 1 15.6-3.9Z"></path><path d="M8.2 7.9c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.8 1.9c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.4 0 .6.5.9 1.3 1.7 2.2 2.2.2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.3.4.5 0 .3-.2 1.3-.8 1.8-.5.5-1.2.7-1.8.6-1-.2-2.3-.8-3.7-2-1.2-1-2-2.3-2.3-3.2-.3-.9 0-1.8.4-2.3Z"></path></svg></span>WhatsApp</b>
+                  <p><a class="contact-link" href="https://wa.me/527718858632" target="_blank" rel="noopener">771 885 8632</a></p>
+                </div>
+                <div class="contactitem">
+                  <b><span class="contact-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.8"></rect><path d="m4 7 8 6 8-6"></path></svg></span>Correo electrónico</b>
+                  <p>
+                    <button type="button" class="contact-link" id="rh-open-mail-sheet" aria-haspopup="dialog" aria-controls="rh-mail-backdrop">
+                      ramirezhoyomx@gmail.com
+                    </button>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- VISTA 2: ÁREAS DE LITIGIO -->
+        <div class="rh-view" id="view-areas">
+          <section class="practice">
+            <div class="wrap">
+              <div class="view-topbar">
+                <button type="button" class="back-btn" data-view-target="inicio">← Volver al inicio</button>
+              </div>
+              <h2 class="section-title">Áreas de litigio</h2>
+              <p class="section-sub">Servicios de asesoría, defensa y consultoría jurídica especializada:</p>
+              <div class="grid">
+                <article class="card">
+                  <span class="area-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M12 6h17l8 8v28H12z"></path><path d="M29 6v8h8"></path><path d="M18 22h12M18 28h9"></path><path d="m26 37 11-8 3 3-11 8-4 1z"></path></svg></span>
+                  <span class="num">01</span>
+                  <h3>Civil</h3>
+                  <p>Contratos, propiedad, posesión, sucesiones y responsabilidad civil.</p>
+                </article>
+                <article class="card">
+                  <span class="area-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="7" y="8" width="34" height="32" rx="3"></rect><path d="M7 15h34M7 33h34"></path><path d="M14 15v18M20.7 15v18M27.3 15v18M34 15v18"></path></svg></span>
+                  <span class="num">02</span>
+                  <h3>Penal</h3>
+                  <p>Defensa y asesoría estratégica en carpetas de investigación y audiencias.</p>
+                </article>
+                <article class="card">
+                  <span class="area-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M6 18 24 7l18 11"></path><path d="M9 18h30"></path><path d="M13 21v17M20.5 21v17M27.5 21v17M35 21v17"></path><path d="M7 41h34"></path></svg></span>
+                  <span class="num">03</span>
+                  <h3>Administrativa</h3>
+                  <p>Trámites, defensa y controversias frente a autoridades administrativas.</p>
+                </article>
+                <article class="card">
+                  <span class="area-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="15" cy="14" r="4.5"></circle><circle cx="33" cy="14" r="4.5"></circle><circle cx="24" cy="24" r="3.5"></circle><path d="M7 39v-4c0-5 4-9 8-9 2 0 4 1 5 2"></path><path d="M41 39v-4c0-5-4-9-8-9-2 0-4 1-5 2"></path><path d="M18 41v-3c0-4 3-7 6-7s6 3 6 7v3"></path></svg></span>
+                  <span class="num">04</span>
+                  <h3>Familiar</h3>
+                  <p>Divorcios, guarda y custodia, pensión alimenticia y régimen patrimonial.</p>
+                </article>
+                <article class="card">
+                  <span class="area-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M11 6h18l8 8v28H11z"></path><path d="M29 6v8h8"></path><path d="M17 21h14M17 27h8"></path><circle cx="32" cy="34" r="6.5"></circle><path d="m29 34 2 2 4-4"></path></svg></span>
+                  <span class="num">05</span>
+                  <h3>Responsabilidades administrativas</h3>
+                  <p>Defensa técnica en procedimientos disciplinarios y sanciones a servidores públicos.</p>
+                </article>
+                <article class="card">
+                  <span class="area-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5 9 11v12c0 10 6 16 15 20 9-4 15-10 15-20V11z"></path><path d="M24 14v19M17 20h14"></path><path d="m17 20-3 7h6zM31 20l-3 7h6z"></path></svg></span>
+                  <span class="num">06</span>
+                  <h3>Amparo</h3>
+                  <p>Protección constitucional contra actos u omisiones de autoridad.</p>
+                </article>
+                <article class="card">
+                  <span class="area-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M11 8h20l6 6v28H11z"></path><path d="M31 8v6h6"></path><path d="M16 15h9"></path><path d="m11 29 7-4 6 3 6-3 7 4"></path><path d="m15 27 5 5c1.5 1.5 4 1.5 5.5 0l2-2"></path><circle cx="36" cy="35" r="7" fill="#ffffff"></circle><path d="M36 31v8M38.5 33a2.5 2.5 0 0 0-2.5-1.5c-1.4 0-2.2.7-2.2 1.7 0 2.3 4.4 1.3 4.4 3.8 0 1-.9 1.8-2.2 1.8-1.2 0-2.1-.5-2.5-1.4"></path></svg></span>
+                  <span class="num">07</span>
+                  <h3>Mercantil</h3>
+                  <p>Cobranza judicial, contratos comerciales y disputas entre particulares o empresas.</p>
+                </article>
+                <article class="card">
+                  <span class="area-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 31a14 14 0 0 1 28 0"></path><path d="M24 17v14"></path><path d="M6 31h36"></path><rect x="11" y="35" width="26" height="6" rx="2"></rect></svg></span>
+                  <span class="num">08</span>
+                  <h3>Laboral</h3>
+                  <p>Asesoría preventiva, convenios, conciliaciones y litigio laboral.</p>
+                </article>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- VISTA 3: SERVICIOS CORPORATIVOS -->
+        <div class="rh-view" id="view-servicios">
+          <section class="practice">
+            <div class="wrap">
+              <div class="view-topbar">
+                <button type="button" class="back-btn" data-view-target="inicio">← Volver al inicio</button>
+              </div>
+              <h2 class="section-title">Servicios corporativos y trámites</h2>
+              <p class="section-sub">Soluciones preventivas, gestión de registro y acompañamiento en procesos especiales:</p>
+              <div class="grid">
+                <article class="card">
+                  <span class="area-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="9" y="8" width="30" height="32" rx="3"></rect><path d="M15 17h18M15 24h12"></path><circle cx="32" cy="33" r="6"></circle><path d="m29.5 33 1.7 1.7 3.3-3.4"></path></svg></span>
+                  <span class="num">09</span>
+                  <h3>Registro de marca</h3>
+                  <p>Búsqueda de viabilidad, clasificación, solicitud y seguimiento ante el I.M.P.I., para proteger su identidad comercial.</p>
+                </article>
+                <article class="card">
+                  <span class="area-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M12 6h17l8 8v28H12z"></path><path d="M29 6v8h8"></path><path d="M18 21h12M18 27h12M18 33h8"></path></svg></span>
+                  <span class="num">10</span>
+                  <h3>Licitaciones</h3>
+                  <p>Revisión de bases, integración documental, cumplimiento normativo y defensa en procesos de contratación pública.</p>
+                </article>
+                <article class="card">
+                  <span class="area-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 6 10 12v11c0 9.5 5.8 15.3 14 19 8.2-3.7 14-9.5 14-19V12z"></path><path d="M18 24h12M24 18v12"></path></svg></span>
+                  <span class="num">11</span>
+                  <h3>Pólizas jurídicas</h3>
+                  <p>Esquemas de asesoría continua, revisión de contratos y prevención legal para empresas y negocios.</p>
+                </article>
+                <article class="card">
+                  <span class="area-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"></circle><path d="M8 24h32M24 8a24 24 0 0 1 0 32M24 8a24 24 0 0 0 0 32"></path></svg></span>
+                  <span class="num">12</span>
+                  <h3>Visas</h3>
+                  <p>Acompañamiento documental, revisión de requisitos y preparación para trámites de visa americana y movilidad internacional.</p>
+                </article>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- VISTA 4: SECTOR PÚBLICO -->
+        <div class="rh-view" id="view-sector-publico">
+          <section class="practice">
+            <div class="wrap">
+              <div class="view-topbar">
+                <button type="button" class="back-btn" data-view-target="inicio">← Volver al inicio</button>
+              </div>
+              <h2 class="section-title">Gobierno y sector público</h2>
+              <p class="section-sub">Capacitación, consultoría normativa y acompañamiento para entes públicos.</p>
+              <div class="grid">
+                <article class="card">
+                  <span class="area-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M6 18 24 7l18 11"></path><path d="M9 18h30"></path><path d="M13 21v17M24 21v17M35 21v17"></path><path d="M7 41h34"></path></svg></span>
+                  <span class="num">FEDERAL</span>
+                  <h3>Sector federal</h3>
+                  <p>Capacitación normativa, cumplimiento institucional y asesoría jurídica para dependencias y organismos federales.</p>
+                </article>
+                <article class="card">
+                  <span class="area-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="9" y="10" width="30" height="28" rx="2"></rect><path d="M16 18h16M16 25h16M16 32h10"></path></svg></span>
+                  <span class="num">ESTATAL</span>
+                  <h3>Sector estatal</h3>
+                  <p>Talleres operativos, actualización legal y acompañamiento técnico para secretarías, órganos desconcentrados y entes del estado.</p>
+                </article>
+                <article class="card">
+                  <span class="area-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="16" r="6"></circle><path d="M11 38c1.5-6.5 6.5-10 13-10s11.5 3.5 13 10"></path></svg></span>
+                  <span class="num">MUNICIPAL</span>
+                  <h3>Sector municipal</h3>
+                  <p>Fortalecimiento jurídico, prevención de responsabilidades administrativas y asesoría para ayuntamientos y áreas operativas.</p>
+                </article>
+                <article class="card">
+                  <span class="area-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M12 6h17l8 8v28H12z"></path><path d="M29 6v8h8"></path><path d="m18 28 4 4 8-9"></path></svg></span>
+                  <span class="num">ENTREGA - RECEPCIÓN</span>
+                  <h3>Entrega - recepción de servidores públicos</h3>
+                  <p>Acompañamiento documental e integración de acta.</p>
+                </article>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- VISTA 5: ¿CÓMO TRABAJAMOS? -->
+        <div class="rh-view" id="view-proceso">
+          <section class="practice">
+            <div class="wrap">
+              <div class="view-topbar">
+                <button type="button" class="back-btn" data-view-target="inicio">← Volver al inicio</button>
+              </div>
+              <h2 class="section-title">¿Cómo trabajamos?</h2>
+              <p class="section-sub">Privilegiando la eficiencia, prestamos servicios de la siguiente manera:</p>
+              <div class="grid grid-3">
+                <article class="card">
+                  <span class="num">01</span>
+                  <h3>Primer contacto</h3>
+                  <p>Recepción de datos básicos y valoración preliminar del asunto.</p>
+                </article>
+                <article class="card">
+                  <span class="num">02</span>
+                  <h3>Diagnóstico de situación legal</h3>
+                  <p>Se brinda explicación clara de alcances, etapas y honorarios por escrito.</p>
+                </article>
+                <article class="card">
+                  <span class="num">03</span>
+                  <h3>Seguimiento formal</h3>
+                  <p>Atención puntual, control de términos, resguardo de documentación y acuses.</p>
+                </article>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- VISTA 6: FORMAS DE PAGO -->
+        <div class="rh-view" id="view-pagos">
+          <section class="practice">
+            <div class="wrap">
+              <div class="view-topbar">
+                <button type="button" class="back-btn" data-view-target="inicio">← Volver al inicio</button>
+              </div>
+              <h2 class="section-title">Formas de pago</h2>
+              <p class="section-sub">Seleccione el medio de pago de su preferencia para honorarios o anticipos previamente acordados:</p>
+              <div class="grid grid-2">
+                <article class="card">
+                  <span class="num">EN LÍNEA</span>
+                  <h3>Realice su pago</h3>
+                  <p>Pago digital con tarjeta o medios habilitados en la plataforma.</p>
+                  <div class="pay-actions">
+                    <a class="btn-static" href="https://link.mercadopago.com.mx/ramirezhoyo" target="_blank" rel="noopener">
+                      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" style="display:inline-block; flex:none; fill:none; stroke:#FF2602; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;">
+                        <rect x="2.5" y="5" width="19" height="14" rx="2"/>
+                        <path d="M2.5 10h19"/>
+                        <path d="M6.5 15h4"/>
+                      </svg>
+                      PAGAR CON MERCADO PAGO
+                    </a>
+                  </div>
+                </article>
+
+                <article class="card">
+                  <span class="num">SPEI · CUENTA PRINCIPAL</span>
+                  <h3>Transferencia bancaria (Banamex)</h3>
+                  <div class="pay-meta">
+                    <div><strong>Beneficiario:</strong> Jorge Eduardo Ramírez Hoyo</div>
+                    <div><strong>CLABE interbancaria:</strong> <span id="rh-clabe-value">002290902071959274</span></div>
+                    <div><strong>Concepto sugerido:</strong> EL indicado por el despacho.</div>
+                  </div>
+                  <div class="pay-actions">
+                    <button type="button" class="btn-static rh-copy-clabe-btn" id="rh-copy-clabe" data-clabe="002290902071959274">
+                      <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false" style="display:inline-block; flex:none; fill:none; stroke:#FF2602; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;">
+                        <rect x="9" y="9" width="11" height="11" rx="2"/>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                      </svg>
+                      PAGAR CON BANAMEX
+                    </button>
+                  </div>
+                </article>
+
+                <article class="card">
+                  <span class="num">DEPÓSITO BANCARIO</span>
+                  <h3>En ventanilla o corresponsal</h3>
+                  <p>Confirmando referencia y folio del expediente con el despacho.</p>
+                </article>
+
+                <article class="card">
+                  <span class="num">EFECTIVO EN DESPACHO</span>
+                  <h3>Mediante recibo foliado</h3>
+                  <p>Emitido en nuestras oficinas.</p>
+                </article>
+              </div>
+
+              <div class="pay-note">
+                <p>
+                  Los pagos realizados corresponden a honorarios o anticipos previamente cotizados a través de WhatsApp, en caso de requerir factura (CFDI), solicítela previo a efectuar su pago, para realizar el ajuste del monto que resulte pertinente para cubrir las cargas tributarias correspondientes. Hecho lo anterior, favor de enviar su comprobante a través de la aplicación de WhatsApp (771 885 8632). Al realizarse el pago mediante la plataforma de mercado pago, el cliente queda sujeto a las comisiones impuestas por la misma, si opta por cualquier otra forma de pago, se libra del pago de dichas comisiones.
+                </p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <!-- PIE DE PÁGINA GLOBAL (SOLO REDES SOCIALES EN TODAS LAS VISTAS) -->
+      <section class="cta">
+        <div class="wrap ctainner">
+          <h2>Redes sociales</h2>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="wrap">
+          <div class="footertop">
+            <div class="socials" aria-label="Redes sociales">
+              <a href="https://wa.me/527718858632" target="_blank" rel="noopener" aria-label="WhatsApp Ramírez Hoyo" title="WhatsApp">
+                <svg viewBox="0 0 24 24"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L3.5 20l1.1-4.4a8.2 8.2 0 1 1 15.6-3.9Z"></path><path d="M8.2 7.9c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.8 1.9c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.4 0 .6.5.9 1.3 1.7 2.2 2.2.2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.3.4.5 0 .3-.2 1.3-.8 1.8-.5.5-1.2.7-1.8.6-1-.2-2.3-.8-3.7-2-1.2-1-2-2.3-2.3-3.2-.3-.9 0-1.8.4-2.3Z"></path></svg>
+              </a>
+              <a href="https://www.facebook.com/RamirezHoyoMx" target="_blank" rel="noopener" aria-label="Facebook Ramírez Hoyo" title="Facebook">
+                <svg viewBox="0 0 24 24"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.2v2.2H7.7V13h2.7v8h3.1Z" class="fill"></path></svg>
+              </a>
+              <a href="https://www.instagram.com/ramirezhoyomx/" target="_blank" rel="noopener" aria-label="Instagram Ramírez Hoyo" title="Instagram">
+                <svg viewBox="0 0 24 24"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"></rect><circle cx="12" cy="12" r="4.1"></circle><circle cx="17.8" cy="6.5" r=".9" class="fill"></circle></svg>
+              </a>
+              <a href="https://x.com/RamirezHoyoMx" target="_blank" rel="noopener" aria-label="X Ramírez Hoyo" title="X">
+                <svg viewBox="0 0 24 24"><path d="M4 3h4.7l4.1 5.6L17.7 3H20l-6.2 7.1L21 21h-4.7l-4.6-6.3L6.2 21H4l6.6-7.6L4 3Zm3.6 1.8 9.6 14.4h1.1L8.7 4.8H7.6Z" class="fill"></path></svg>
+              </a>
+              <a href="https://www.tiktok.com/@ramirezhoyomx?_r=1&_t=ZS-9CXVLTARr17" target="_blank" rel="noopener" aria-label="TikTok Ramírez Hoyo" title="TikTok">
+                <svg viewBox="0 0 24 24"><path d="M16.6 3.5c.7 1.4 1.9 2.4 3.4 2.7v2.9c-1.3 0-2.5-.4-3.5-1.1v6.2a6.1 6.1 0 1 1-6.1-6.1c.4 0 .8 0 1.2.1v3a3.2 3.2 0 1 0 2.2 3V3.5h2.8Z" class="fill"></path></svg>
+              </a>
+            </div>
+          </div>
+          <div class="legal">
+            <div class="copyright">© 2027 Ramírez Hoyo Abogados y Asociados®.</div>
+            La información publicada en este sitio es de carácter informativo y no constituye asesoría jurídica particular.
+            <details class="privacy-box">
+              <summary>Aviso de privacidad</summary>
+              <div class="privacy-text">
+                Ramírez Hoyo Abogados y Asociados®️, trata los datos de contacto proporcionados en nuestras redes sociales para atender a clientes, consultas y dar seguimiento a solicitudes, conforme a la normativa aplicable en materia de protección de datos personales.
+              </div>
+            </details>
+          </div>
+        </div>
+      </footer>
+
+      <!-- Menú desplegable "Crear correo con" -->
+      <div id="rh-mail-backdrop" role="dialog" aria-modal="true" aria-labelledby="rh-mail-title">
+        <div id="rh-mail-sheet">
+          <div id="rh-mail-handle"></div>
+          <div id="rh-mail-header">
+            <h3 id="rh-mail-title">Crear correo con</h3>
+            <button type="button" id="rh-mail-close" aria-label="Cerrar menú">✕</button>
+          </div>
+          <div id="rh-mail-options">
+            <a class="rh-mail-option" data-mail-choice="gmail" href="https://mail.google.com/mail/?view=cm&fs=1&to=ramirezhoyomx@gmail.com&su=Consulta%20jur%C3%ADdica%20%E2%80%94%20Ram%C3%ADrez%20Hoyo" target="_blank" rel="noopener">
+              <span class="rh-mail-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none">
+                  <path d="M3 7.5v9A2.5 2.5 0 0 0 5.5 19H7V10.8l5 3.7 5-3.7V19h1.5A2.5 2.5 0 0 0 21 16.5v-9A2.5 2.5 0 0 0 18.5 5H18l-6 4.5L6 5h-.5A2.5 2.5 0 0 0 3 7.5Z" fill="#EA4335"/>
+                  <path d="M3 7.5 7 10.5V5h-.5A2.5 2.5 0 0 0 3 7.5Z" fill="#4285F4"/>
+                  <path d="M21 7.5 17 10.5V5h1.5A2.5 2.5 0 0 1 21 7.5Z" fill="#34A853"/>
+                  <path d="M17 10.5V19h1.5A2.5 2.5 0 0 0 21 16.5v-9Z" fill="#FBBC05"/>
+                </svg>
+              </span>
+              <span class="rh-mail-meta">
+                <span class="rh-mail-name">Gmail</span>
+                <span class="rh-mail-sub">Google</span>
+              </span>
+              <span class="rh-mail-chevron">›</span>
+            </a>
+
+            <a class="rh-mail-option" data-mail-choice="default" href="mailto:ramirezhoyomx@gmail.com?subject=Consulta%20jur%C3%ADdica%20%E2%80%94%20Ram%C3%ADrez%20Hoyo">
+              <span class="rh-mail-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round">
+                  <rect x="3" y="5" width="18" height="14" rx="2"/>
+                  <path d="m3.5 6.5 8.5 6.5 8.5-6.5"/>
+                </svg>
+              </span>
+              <span class="rh-mail-meta">
+                <span class="rh-mail-name">App de correo electrónico predeterminada</span>
+                <span class="rh-mail-sub">Cámbiala en la configuración de iOS</span>
+              </span>
+              <span class="rh-mail-chevron">›</span>
+            </a>
+          </div>
+          <label id="rh-mail-pref">
+            <span>Preguntarme qué aplicación usar cada vez</span>
+            <input type="checkbox" id="rh-mail-ask-toggle" checked>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        /* Navegación entre vistas (SPA) */
+        var views = document.querySelectorAll('.rh-view');
+        var navButtons = document.querySelectorAll('.nav-btn');
+
+        function showView(viewId) {
+          var target = document.getElementById('view-' + viewId);
+          if (!target) return;
+
+          views.forEach(function (v) { v.classList.remove('is-active'); });
+          target.classList.add('is-active');
+
+          navButtons.forEach(function (btn) {
+            if (btn.getAttribute('data-view-target') === viewId) {
+              btn.classList.add('is-active');
+            } else {
+              btn.classList.remove('is-active');
+            }
+          });
+
+          window.scrollTo(0, 0);
+          setTimeout(notifyHeight, 40);
+        }
+
+        document.querySelectorAll('[data-view-target]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            var targetId = el.getAttribute('data-view-target');
+            if (targetId) showView(targetId);
+          });
+        });
+
+        /* Menú de correo */
+        var openBtn = document.getElementById('rh-open-mail-sheet');
+        var backdrop = document.getElementById('rh-mail-backdrop');
+        var closeBtn = document.getElementById('rh-mail-close');
+        var toggle = document.getElementById('rh-mail-ask-toggle');
+        var storageKey = 'rh_mail_pref_choice';
+
+        function openSheet() { if (backdrop) backdrop.classList.add('is-open'); }
+        function closeSheet() { if (backdrop) backdrop.classList.remove('is-open'); }
+
+        if (openBtn) {
+          openBtn.addEventListener('click', function () {
+            try {
+              var rememberAsk = toggle ? toggle.checked : true;
+              var saved = window.localStorage.getItem(storageKey);
+              if (!rememberAsk && saved === 'gmail') {
+                window.open('https://mail.google.com/mail/?view=cm&fs=1&to=ramirezhoyomx@gmail.com&su=Consulta%20jur%C3%ADdica%20%E2%80%94%20Ram%C3%ADrez%20Hoyo', '_blank', 'noopener');
+                return;
+              }
+              if (!rememberAsk && saved === 'default') {
+                window.location.href = 'mailto:ramirezhoyomx@gmail.com?subject=Consulta%20jur%C3%ADdica%20%E2%80%94%20Ram%C3%ADrez%20Hoyo';
+                return;
+              }
+            } catch (e) {}
+            openSheet();
+          });
+        }
+
+        if (backdrop) {
+          backdrop.querySelectorAll('[data-mail-choice]').forEach(function (link) {
+            link.addEventListener('click', function () {
+              var choice = link.getAttribute('data-mail-choice');
+              var rememberAsk = toggle ? toggle.checked : true;
+              try {
+                if (!rememberAsk) {
+                  window.localStorage.setItem(storageKey, choice);
+                } else {
+                  window.localStorage.removeItem(storageKey);
+                }
+              } catch (e) {}
+              setTimeout(closeSheet, 150);
+            });
+          });
+          backdrop.addEventListener('click', function (ev) {
+            if (ev.target === backdrop) closeSheet();
+          });
+        }
+        if (closeBtn) closeBtn.addEventListener('click', closeSheet);
+        document.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Escape') closeSheet();
+        });
+
+        /* Mini formulario de pre-diagnóstico -> WhatsApp */
+        var prediagForm = document.getElementById('rh-prediag-form');
+        var prediagError = document.getElementById('rh-prediag-error');
+        if (prediagForm) {
+          prediagForm.addEventListener('submit', function (ev) {
+            ev.preventDefault();
+            var nombre = (document.getElementById('rh-nombre').value || '').trim();
+            var telefono = (document.getElementById('rh-telefono').value || '').trim();
+            var materia = (document.getElementById('rh-materia').value || '').trim();
+            var resumen = (document.getElementById('rh-resumen').value || '').trim();
+
+            if (!nombre || !telefono || !materia || !resumen) {
+              if (prediagError) prediagError.classList.add('is-visible');
+              return;
+            }
+            if (prediagError) prediagError.classList.remove('is-visible');
+
+            var mensaje =
+              '👋🏻 Hola, solicito asesoría, proporcionando los siguientes datos:\n \n' +
+              'Nombre completo: ' + nombre + '\n' +
+              'Teléfono (WhatsApp): ' + telefono + '\n' +
+              'Materia: ' + materia + '\n' +
+              'Resumen del asunto: ' + resumen;
+
+            window.open('https://wa.me/527718858632?text=' + encodeURIComponent(mensaje), '_blank', 'noopener');
+          });
+        }
+
+        /* Copiar CLABE */
+        document.querySelectorAll('.rh-copy-clabe-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var clabe = btn.getAttribute('data-clabe') || '002290902071959274';
+            var done = function () {
+              var textNodes = Array.prototype.filter.call(btn.childNodes, function (n) { return n.nodeType === 3; });
+              var targetNode = textNodes[textNodes.length - 1];
+              var original = targetNode ? targetNode.nodeValue : 'PAGAR CON BANAMEX';
+              if (targetNode) targetNode.nodeValue = ' CLABE COPIADA';
+              setTimeout(function () { if (targetNode) targetNode.nodeValue = original; }, 2000);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(clabe).then(done).catch(function () { fallbackCopy(clabe, done); });
+            } else {
+              fallbackCopy(clabe, done);
+            }
+          });
+        });
+
+        function fallbackCopy(text, cb) {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'absolute';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          if (cb) cb();
+        }
+
+        function notifyHeight() {
+          try {
+            var site = document.getElementById('rh-site');
+            var h = site ? site.offsetHeight : document.body.scrollHeight;
+            if (window.parent && window.parent !== window) {
+              window.parent.postMessage({ type: 'rh-site-height', height: h }, '*');
+            }
+          } catch (e) {}
+        }
+
+        window.addEventListener('load', function () {
+          notifyHeight();
+          setTimeout(notifyHeight, 300);
+        });
+        window.addEventListener('resize', notifyHeight);
+        document.querySelectorAll('details.privacy-box').forEach(function (d) {
+          d.addEventListener('toggle', notifyHeight);
+        });
+      })();
+    </script>
+  </body>
+</html>
