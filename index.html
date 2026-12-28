@@ -246,14 +246,14 @@
         z-index: 1;
         display: inline-flex;
         align-items: center;
-        padding: 5px 10px;
-        border-radius: 7px;
-        background: rgba(20, 20, 20, 0.76);
-        border: 1px solid rgba(255, 255, 255, 0.28);
+        padding: 0;
+        background: none;
+        border: 0;
+        border-radius: 0;
         color: #ffffff;
-        font: 700 11px var(--font-heading);
+        font: 700 11.5px var(--font-heading);
         letter-spacing: 0.02em;
-        backdrop-filter: blur(4px);
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
       }
 
       #rh-site .bento-links {
@@ -913,8 +913,8 @@
           padding: 8px;
         }
         #rh-site .bento-pill {
-          font-size: 10px;
-          padding: 4px 7px;
+          font-size: 10.5px;
+          padding: 0;
         }
         #rh-site .prediag-grid {
           grid-template-columns: 1fr;
@@ -974,12 +974,12 @@
           <section class="section">
             <div class="wrap">
               <div class="copy">
-                <h2>ACERCA DEL DESPACHO</h2>
+                <h2>EL DESPACHO</h2>
                 <p>
-                  Somos una firma legal que brinda asesoría y representación jurídica a personas físicas y morales, con un enfoque que combina conocimiento técnico, visión estratégica orientada a prevenir riesgos y resolver conflictos de manera eficiente.
+                  Ofrecemos servicios de asesoría y representación jurídica a personas físicas o morales, con estrategia preventiva, para la resolución eficaz de conflictos.
                 </p>
                 <p>
-                  Entendemos que cada cliente enfrenta retos únicos, por lo que diseñamos soluciones legales a la medida.
+                  Cada persona enfrenta retos únicos, por lo que diseñamos soluciones a la medida.
                 </p>
 
                 <div class="bento-grid" aria-label="Secciones del despacho">
@@ -1000,7 +1000,7 @@
                 </div>
 
                 <p class="bento-links">
-                  Una correcta estrategia de litigación comienza al transparentar nuestro proceso de atención y las facilidades que ofrecemos para cubrir nuestros honorarios. Conozca nuestras formas de trabajo y de pagos en los siguientes enlaces:
+                  Conozca nuestra forma de trabajo y pago en los siguientes enlaces:
                   <button type="button" class="contact-link" data-view-target="proceso">Forma de trabajo</button>
                   |
                   <button type="button" class="contact-link" data-view-target="pagos">Formas de pago</button>
@@ -1011,8 +1011,8 @@
 
           <section class="consult-box" id="rh-consulta">
             <div class="wrap">
-              <h2 class="consult-title">Inicie una consulta</h2>
-              <p class="consult-sub">Solicite asesoría, requisitando el siguiente formulario:</p>
+              <h2 class="consult-title">Asesoría</h2>
+              <p class="consult-sub">Solicítela, requisitando el siguiente formulario:</p>
 
               <form class="prediag-form" id="rh-prediag-form" novalidate>
                 <div class="prediag-grid">
@@ -1102,7 +1102,7 @@
               </form>
 
               <p class="consult-note">
-                <strong>Los pagos a través de la plataforma de Mercado Pago, deberán efectuarse en Google Chrome.</strong> Al enviar el formulario será atendido a través de WhatsApp, por un abogado que lo guiará en el proceso de pago y prestación de servicio de asesoría jurídica.
+                <strong> Los pagos en Mercado Pago, deberán efectuarse en Google Chrome.</strong> Al enviar el formulario será atendido por un abogado en WhatsApp, que lo guiará en el proceso de pago y asesoría jurídica.
               </p>
             </div>
           </section>
@@ -1110,7 +1110,7 @@
           <!-- Contacto solo en la vista principal -->
           <section class="contact" id="rh-contacto">
             <div class="wrap">
-              <h2 class="section-title">Contacto y ubicación</h2>
+              <h2 class="section-title">Contacto</h2>
               <div class="contactlist">
                 <div class="contactitem">
                   <b><span class="contact-icon"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5.5 9.5V21h13V9.5M9 21v-7h6v7"></path></svg></span>Oficina</b>
@@ -1332,7 +1332,7 @@
                       PAGAR CON MERCADO PAGO
                     </a>
                   </div>
-                  <p class="consult-note"><strong>Los pagos a través de la plataforma de Mercado Pago, deberán efectuarse en Google Chrome.</strong></p>
+                  <p class="consult-note"><strong>Los pagos en Mercado Pago, deberán efectuarse en Google Chrome.</strong></p>
                 </article>
 
                 <article class="card">
@@ -1369,7 +1369,7 @@
 
               <div class="pay-note">
                 <p>
-                  Los pagos realizados corresponden a honorarios o anticipos previamente cotizados a través de WhatsApp, en caso de requerir factura (CFDI), solicítela previo a efectuar su pago, para realizar el ajuste del monto que resulte pertinente para cubrir las cargas tributarias correspondientes. Hecho lo anterior, favor de enviar su comprobante a través de la aplicación de WhatsApp (771 885 8632). Al realizarse el pago mediante la plataforma de mercado pago, el cliente queda sujeto a las comisiones impuestas por la misma, si opta por cualquier otra forma de pago, se libra del pago de dichas comisiones.
+                  Los pagos corresponden a honorarios previamente cotizados por WhatsApp. Solicite factura (CFDI), previo a efectuar su pago. Efectuado el pago, favor de enviar comprobante por WhatsApp (771 885 8632). El pago por mercado pago, queda sujeto a comisiones. El pago por transferencia y efectivo no está sujeto a comisiones.
                 </p>
               </div>
             </div>
@@ -1410,11 +1410,11 @@
           </div>
           <div class="legal">
             <div class="copyright">© 2027 Ramírez Hoyo Abogados y Asociados®.</div>
-            La información publicada en este sitio es de carácter informativo y no constituye asesoría jurídica particular.
+            
             <details class="privacy-box">
               <summary>Aviso de privacidad</summary>
               <div class="privacy-text">
-                Ramírez Hoyo Abogados y Asociados®️, trata los datos de contacto proporcionados en nuestras redes sociales para atender a clientes, consultas y dar seguimiento a solicitudes, conforme a la normativa aplicable en materia de protección de datos personales.
+                Los datos proporcionados, se tratarán conforme a la normativa aplicable en materia de protección de datos personales.
               </div>
             </details>
           </div>
