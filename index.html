@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Ramírez Hoyo Abogados y Asociados®️</title>
     <meta name="description" content="Soluciones legales a personas físicas y morales. Ramírez Hoyo Abogados y Asociados, Pachuca de Soto, Hidalgo.">
+    <link rel="icon" type="image/png" href="ICONO_ROJO.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
@@ -718,6 +719,41 @@
         color: #555555;
       }
 
+      /* Botón flotante de WhatsApp */
+      #rh-whatsapp-float {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        width: 54px;
+        height: 54px;
+        border-radius: 999px;
+        background: #111111;
+        color: #25D366;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9990;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+        transition: transform 0.2s ease;
+      }
+
+      #rh-whatsapp-float:hover,
+      #rh-whatsapp-float:focus-visible {
+        transform: translateY(-3px);
+        outline: none;
+        border: 0;
+      }
+
+      #rh-whatsapp-float svg {
+        width: 26px;
+        height: 26px;
+        fill: none;
+        stroke: #25D366;
+        stroke-width: 1.9;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
       /* Menú desplegable de correo */
       #rh-mail-backdrop {
         position: absolute;
@@ -1285,8 +1321,7 @@
                       PAGAR CON MERCADO PAGO
                     </a>
                   </div>
-                  <p> Los pagos a través de la plataforma de Mercado Pago, deberán efectuarse en Google Chrome.</p>
-
+                  <p class="consult-note"><strong>Los pagos a través de la plataforma de Mercado Pago, deberán efectuarse en Google Chrome.</strong></p>
                 </article>
 
                 <article class="card">
@@ -1374,6 +1409,13 @@
           </div>
         </div>
       </footer>
+
+      <a id="rh-whatsapp-float" href="https://wa.me/527718858632" target="_blank" rel="noopener" aria-label="WhatsApp Ramírez Hoyo" title="WhatsApp">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L3.5 20l1.1-4.4a8.2 8.2 0 1 1 15.6-3.9Z"></path>
+          <path d="M8.2 7.9c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.8 1.9c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.4 0 .6.5.9 1.3 1.7 2.2 2.2.2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.3.4.5 0 .3-.2 1.3-.8 1.8-.5.5-1.2.7-1.8.6-1-.2-2.3-.8-3.7-2-1.2-1-2-2.3-2.3-3.2-.3-.9 0-1.8.4-2.3Z"></path>
+        </svg>
+      </a>
 
       <!-- Menú desplegable "Crear correo con" -->
       <div id="rh-mail-backdrop" role="dialog" aria-modal="true" aria-labelledby="rh-mail-title">
