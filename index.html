@@ -504,6 +504,11 @@
         text-align: center;
       }
 
+      #rh-site .btn-static[disabled] {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+
       #rh-site .btn-static .whatsapp-icon {
         stroke: #25D366;
       }
@@ -635,6 +640,67 @@
       }
 
       /* Formas de pago */
+      #rh-site .codi-box {
+        margin-top: 12px;
+        display: grid;
+        grid-template-columns: 180px minmax(0, 1fr);
+        gap: 16px;
+        align-items: start;
+      }
+
+      #rh-site .qr-placeholder {
+        width: 180px;
+        height: 180px;
+        border: 1.5px dashed #999999;
+        background: #fafafa;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 12px;
+        gap: 6px;
+        color: #555555;
+        font-size: 12px;
+        line-height: 1.35;
+      }
+
+      #rh-site .qr-placeholder strong {
+        font-family: var(--font-heading);
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #111111;
+      }
+
+      #rh-site .codi-options {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      #rh-site .codi-option h4 {
+        margin: 0 0 6px;
+        font-family: var(--font-heading);
+        font-size: 12.5px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #111111;
+      }
+
+      #rh-site .codi-option ol {
+        margin: 0;
+        padding-left: 18px;
+        font-size: 13px;
+        line-height: 1.55;
+        color: #444444;
+      }
+
+      #rh-site .codi-option li + li {
+        margin-top: 4px;
+      }
+
       #rh-site .pay-meta {
         margin: 10px 0 12px;
         display: grid;
@@ -669,6 +735,20 @@
         align-items: center;
         gap: 10px;
         margin-top: 12px;
+      }
+
+      #rh-site .combined-block + .combined-block {
+        margin-top: 14px;
+        padding-top: 14px;
+        border-top: 1px solid #e5e5e5;
+      }
+
+      #rh-site .combined-block h4 {
+        margin: 4px 0 4px;
+        font-family: var(--font-heading);
+        font-size: 15px;
+        font-weight: 600;
+        color: #111111;
       }
 
       #rh-site .pay-note {
@@ -1072,6 +1152,12 @@
         }
         #rh-site .card:nth-child(2n) {
           border-right: 0;
+        }
+        #rh-site .codi-box {
+          grid-template-columns: 1fr;
+        }
+        #rh-site .codi-options {
+          grid-template-columns: 1fr;
         }
         #rh-site .ctainner, #rh-site .footertop {
           align-items: flex-start;
@@ -1491,23 +1577,47 @@
               <h2 class="section-title">Formas de pago</h2>
               <p class="section-sub">Seleccione el medio de pago de su preferencia para honorarios o anticipos previamente acordados:</p>
               <div class="grid grid-2">
-                <article class="card">
-                  <span class="num">EN LÍNEA</span>
-                  <h3>Realice su pago</h3>
-                  <p>Pago digital con tarjeta o medios habilitados en la plataforma.</p>
-                  <div class="pay-actions">
-                    <a class="btn-static" href="https://link.mercadopago.com.mx/ramirezhoyo" rel="noopener noreferrer" referrerpolicy="no-referrer">
-                      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" style="display:inline-block; flex:none; fill:none; stroke:#FF2602; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;">
-                        <rect x="2.5" y="5" width="19" height="14" rx="2"/>
-                        <path d="M2.5 10h19"/>
-                        <path d="M6.5 15h4"/>
-                      </svg>
-                      PAGAR CON MERCADO PAGO
-                    </a>
+                <!-- 1. CoDi® -->
+                <article class="card" style="grid-column: 1 / -1; border-right: 0;">
+                  <span class="num">CODI® · SIN COMISIONES</span>
+                  <h3>Pago sin comisiones con CoDi®</h3>
+                  <div class="codi-box">
+                    <div>
+                      <div class="qr-placeholder" aria-label="Espacio provisional para código QR CoDi">
+                        <strong>QR CoDi®</strong>
+                        <span>Espacio provisional para código QR</span>
+                      </div>
+                      <div class="pay-actions">
+                        <button type="button" class="btn-static" disabled aria-disabled="true">Descargar QR</button>
+                      </div>
+                    </div>
+
+                    <div class="codi-options">
+                      <div class="codi-option">
+                        <h4>Opción A: Computadora</h4>
+                        <ol>
+                          <li>Abre la app de tu banco en tu celular y entra a la sección CoDi® (o "Cobro Digital / Pagar con QR").</li>
+                          <li>Escanea el código QR que aparece en esta pantalla.</li>
+                          <li>Verifica los datos (nombre del beneficiario y coloca el monto indicado por el despacho).</li>
+                          <li>Autoriza la operación.</li>
+                        </ol>
+                      </div>
+
+                      <div class="codi-option">
+                        <h4>Opción B: Celular</h4>
+                        <ol>
+                          <li>Guarda o toma una captura de pantalla del código QR (o presiona el botón "Descargar QR").</li>
+                          <li>Abre la app de tu banco y entra a la sección CoDi® &gt; Pagar con QR.</li>
+                          <li>Selecciona la opción "Subir imagen" o "Cargar desde galería" y elige la imagen del código.</li>
+                          <li>Coloca el monto indicado por el despacho.</li>
+                          <li>Autoriza la operación.</li>
+                        </ol>
+                      </div>
+                    </div>
                   </div>
-                  <p class="consult-note"><strong>Los pagos en Mercado Pago deberán efectuarse en Google Chrome o en la app de Mercado Pago.</strong> Si no puede escribir el monto en Safari, pida un enlace con monto fijo por WhatsApp.</p>
                 </article>
 
+                <!-- 2. Transferencias Bancarias -->
                 <article class="card">
                   <span class="num">SPEI · CUENTAS HABILITADAS</span>
                   <h3>Transferencias Bancarias</h3>
@@ -1559,16 +1669,36 @@
                   </div>
                 </article>
 
+                <!-- 3. Pago en línea con Mercado Pago -->
                 <article class="card">
-                  <span class="num">DEPÓSITO BANCARIO</span>
-                  <h3>En ventanilla o corresponsal</h3>
-                  <p>Confirmando referencia y folio del expediente con el despacho.</p>
+                  <span class="num">EN LÍNEA</span>
+                  <h3>Realice su pago</h3>
+                  <p>Pago digital con tarjeta o medios habilitados en la plataforma.</p>
+                  <div class="pay-actions">
+                    <a class="btn-static" href="https://link.mercadopago.com.mx/ramirezhoyo" rel="noopener noreferrer" referrerpolicy="no-referrer">
+                      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" style="display:inline-block; flex:none; fill:none; stroke:#FF2602; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;">
+                        <rect x="2.5" y="5" width="19" height="14" rx="2"/>
+                        <path d="M2.5 10h19"/>
+                        <path d="M6.5 15h4"/>
+                      </svg>
+                      PAGAR CON MERCADO PAGO
+                    </a>
+                  </div>
+                  <p class="consult-note"><strong>Los pagos en Mercado Pago deberán efectuarse en Google Chrome o en la app de Mercado Pago.</strong> Si no puede escribir el monto en Safari, pida un enlace con monto fijo por WhatsApp.</p>
                 </article>
 
-                <article class="card">
-                  <span class="num">EFECTIVO EN DESPACHO</span>
-                  <h3>Mediante recibo foliado</h3>
-                  <p>Emitido en nuestras oficinas.</p>
+                <!-- 4. Depósito y efectivo en un mismo recuadro -->
+                <article class="card" style="grid-column: 1 / -1; border-right: 0;">
+                  <div class="combined-block">
+                    <span class="num">DEPÓSITO BANCARIO</span>
+                    <h4>En ventanilla o corresponsal</h4>
+                    <p>Confirmando referencia y folio del expediente con el despacho.</p>
+                  </div>
+                  <div class="combined-block">
+                    <span class="num">EFECTIVO EN DESPACHO</span>
+                    <h4>Mediante recibo foliado</h4>
+                    <p>Emitido en nuestras oficinas.</p>
+                  </div>
                 </article>
               </div>
 
