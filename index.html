@@ -533,6 +533,18 @@
         color: #666666;
       }
 
+      #rh-site .mp-steps {
+        margin: 12px 0 0;
+        padding-left: 18px;
+        font-size: 12.5px;
+        line-height: 1.55;
+        color: #444444;
+      }
+
+      #rh-site .mp-steps li + li {
+        margin-top: 4px;
+      }
+
       #rh-site .pay-actions + .consult-note {
         margin-top: 14px;
       }
@@ -643,34 +655,35 @@
       #rh-site .codi-box {
         margin-top: 12px;
         display: grid;
-        grid-template-columns: 180px minmax(0, 1fr);
-        gap: 16px;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 18px;
         align-items: start;
       }
 
-      #rh-site .qr-placeholder {
-        width: 180px;
-        height: 180px;
-        border: 1.5px dashed #999999;
-        background: #fafafa;
+      #rh-site .codi-media {
         display: flex;
-        flex-direction: column;
         align-items: center;
-        justify-content: center;
-        text-align: center;
-        padding: 12px;
-        gap: 6px;
-        color: #555555;
-        font-size: 12px;
-        line-height: 1.35;
+        gap: 12px;
+        flex-wrap: wrap;
       }
 
-      #rh-site .qr-placeholder strong {
-        font-family: var(--font-heading);
-        font-size: 11px;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: #111111;
+      #rh-site .qr-frame {
+        width: 180px;
+        height: 180px;
+        border: 1px solid #d4d4d4;
+        background: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        flex: 0 0 180px;
+      }
+
+      #rh-site .qr-frame img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: contain;
       }
 
       #rh-site .codi-options {
@@ -1582,14 +1595,13 @@
                   <span class="num">CODI® · SIN COMISIONES</span>
                   <h3>Pago sin comisiones con CoDi®</h3>
                   <div class="codi-box">
-                    <div>
-                      <div class="qr-placeholder" aria-label="Espacio provisional para código QR CoDi">
-                        <strong>QR CoDi®</strong>
-                        <span>Espacio provisional para código QR</span>
+                    <div class="codi-media">
+                      <div class="qr-frame">
+                        <img id="rh-codi-qr-img" src="CODI.jpeg" alt="Código QR CoDi Ramírez Hoyo">
                       </div>
-                      <div class="pay-actions">
-                        <button type="button" class="btn-static" disabled aria-disabled="true">Descargar QR</button>
-                      </div>
+                      <a class="btn-static" id="rh-download-codi-qr" href="CODI.jpeg" download="CODI.jpeg">
+                        Descargar QR
+                      </a>
                     </div>
 
                     <div class="codi-options">
@@ -1681,10 +1693,14 @@
                         <path d="M2.5 10h19"/>
                         <path d="M6.5 15h4"/>
                       </svg>
-                      PAGAR CON MERCADO PAGO
+                      Ir a pagar con Mercado Pago
                     </a>
                   </div>
-                  <p class="consult-note"><strong>Los pagos en Mercado Pago deberán efectuarse en Google Chrome o en la app de Mercado Pago.</strong> Si no puede escribir el monto en Safari, pida un enlace con monto fijo por WhatsApp.</p>
+                  <ol class="mp-steps">
+                    <li>Abre el enlace de pago: Haz clic en el botón "Ir a pagar con Mercado Pago".</li>
+                    <li>Escribe el monto: Ingresa la cantidad indicada por el despacho y presiona Continuar.</li>
+                    <li>Elige tu método de pago: Selecciona tarjeta, saldo de Mercado Pago o genera tu ficha para pagar en efectivo y finaliza la operación.</li>
+                  </ol>
                 </article>
 
                 <!-- 4. Depósito y efectivo en un mismo recuadro -->
@@ -1892,6 +1908,32 @@
         if (drawer) {
           drawer.addEventListener('click', function (ev) {
             if (ev.target === drawer) setDrawerOpen(false);
+          });
+        }
+
+        /* Descargar QR CoDi® */
+        var downloadQrBtn = document.getElementById('rh-download-codi-qr');
+        if (downloadQrBtn) {
+          downloadQrBtn.addEventListener('click', function (ev) {
+            var src = downloadQrBtn.getAttribute('href') || 'CODI.jpeg';
+            if (window.fetch && window.URL && window.URL.createObjectURL) {
+              ev.preventDefault();
+              fetch(src).then(function (res) {
+                if (!res.ok) throw new Error('fetch failed');
+                return res.blob();
+              }).then(function (blob) {
+                var url = window.URL.createObjectURL(blob);
+                var a = document.createElement('a');
+                a.href = url;
+                a.download = 'CODI.jpeg';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(function () { window.URL.revokeObjectURL(url); }, 1000);
+              }).catch(function () {
+                window.open(src, '_blank', 'noopener');
+              });
+            }
           });
         }
 
