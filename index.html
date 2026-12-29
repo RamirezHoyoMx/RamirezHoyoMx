@@ -19,6 +19,10 @@
         overflow-x: hidden;
       }
 
+      body.rh-menu-open {
+        overflow: hidden;
+      }
+
       #rh-site {
         --red: #FF2602;
         --ink: #111111;
@@ -69,16 +73,44 @@
 
       /* Navegación superior */
       #rh-site .nav {
-        min-height: 52px;
+        min-height: 56px;
         display: flex;
         align-items: center;
-        justify-content: flex-end;
+        justify-content: space-between;
         gap: 16px;
         padding: 0 24px;
         border-bottom: 1px solid #ededed;
         background: #ffffff;
-        position: relative;
-        z-index: 50;
+        position: sticky;
+        top: 0;
+        z-index: 120;
+      }
+
+      #rh-site .brand-bar {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: none;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+        color: #111111;
+        text-align: left;
+      }
+
+      #rh-site .brand-bar img {
+        width: 24px;
+        height: 24px;
+        object-fit: contain;
+        display: block;
+        flex: none;
+      }
+
+      #rh-site .brand-name {
+        font: 700 12px var(--font-heading);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        white-space: nowrap;
       }
 
       #rh-site .navlinks {
@@ -87,7 +119,6 @@
         gap: clamp(10px, 1.8vw, 22px);
         font: 600 11.5px var(--font-heading);
         color: #111111;
-        overflow-x: auto;
         white-space: nowrap;
       }
 
@@ -106,6 +137,186 @@
       #rh-site .nav-btn.is-active {
         color: #111111;
         border-color: var(--red);
+      }
+
+      /* Controles móviles (ocultos en escritorio) */
+      #rh-site .mobile-nav-controls {
+        display: none;
+        align-items: center;
+        gap: 6px;
+      }
+
+      #rh-site .icon-nav-btn {
+        width: 40px;
+        height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        border: 1px solid transparent;
+        color: #111111;
+        cursor: pointer;
+        padding: 0;
+        transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      }
+
+      #rh-site .icon-nav-btn:hover,
+      #rh-site .icon-nav-btn.is-active {
+        color: var(--red);
+        border-color: #e5e5e5;
+      }
+
+      #rh-site .burger-lines {
+        width: 20px;
+        height: 14px;
+        position: relative;
+        display: inline-flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      #rh-site .burger-lines span {
+        display: block;
+        width: 100%;
+        height: 1.6px;
+        background: currentColor;
+        transition: transform 0.22s ease, opacity 0.22s ease;
+        transform-origin: center;
+      }
+
+      #rh-site .burger-btn[aria-expanded="true"] .burger-lines span:nth-child(1) {
+        transform: translateY(6.2px) rotate(45deg);
+      }
+
+      #rh-site .burger-btn[aria-expanded="true"] .burger-lines span:nth-child(2) {
+        opacity: 0;
+      }
+
+      #rh-site .burger-btn[aria-expanded="true"] .burger-lines span:nth-child(3) {
+        transform: translateY(-6.2px) rotate(-45deg);
+      }
+
+      /* Menú desplegable a pantalla completa con blur */
+      #rh-mobile-drawer {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        display: none;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 20px 24px 32px;
+        background: rgba(17, 17, 17, 0.84);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        color: #ffffff;
+        overflow-y: auto;
+      }
+
+      #rh-mobile-drawer.is-open {
+        display: flex;
+        animation: rhDrawerFade 0.22s ease;
+      }
+
+      @keyframes rhDrawerFade {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+
+      #rh-mobile-drawer .drawer-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 16px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      }
+
+      #rh-mobile-drawer .drawer-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font: 700 12px var(--font-heading);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #ffffff;
+      }
+
+      #rh-mobile-drawer .drawer-brand img {
+        width: 22px;
+        height: 22px;
+        object-fit: contain;
+      }
+
+      #rh-mobile-drawer .drawer-close {
+        width: 40px;
+        height: 40px;
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.26);
+        color: #ffffff;
+        font-size: 18px;
+        line-height: 1;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      #rh-mobile-drawer .drawer-groups {
+        margin: 24px 0 auto;
+        display: grid;
+        gap: 24px;
+      }
+
+      #rh-mobile-drawer .drawer-group-label {
+        font: 700 10px var(--font-heading);
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.56);
+        margin-bottom: 8px;
+      }
+
+      #rh-mobile-drawer .drawer-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.18);
+      }
+
+      #rh-mobile-drawer .drawer-list li {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      }
+
+      #rh-mobile-drawer .drawer-link {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px 2px;
+        background: none;
+        border: 0;
+        color: #ffffff;
+        font: 600 14px var(--font-heading);
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        cursor: pointer;
+        text-align: left;
+      }
+
+      #rh-mobile-drawer .drawer-link.is-active,
+      #rh-mobile-drawer .drawer-link:hover {
+        color: var(--red);
+      }
+
+      #rh-mobile-drawer .drawer-footer {
+        margin-top: 28px;
+        padding-top: 16px;
+        border-top: 1px solid rgba(255, 255, 255, 0.18);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px 22px;
+        font: 600 11px var(--font-heading);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.78);
       }
 
       /* Sistema de vistas (SPA) */
@@ -760,7 +971,7 @@
 
       /* Menú desplegable de correo */
       #rh-mail-backdrop {
-        position: absolute;
+        position: fixed;
         inset: 0;
         background: rgba(0, 0, 0, 0.55);
         display: none;
@@ -893,15 +1104,15 @@
           width: calc(100% - 36px);
         }
         #rh-site .nav {
-          min-height: 48px;
-          padding: 6px 14px;
-          justify-content: center;
+          min-height: 54px;
+          padding: 0 16px;
+          justify-content: space-between;
         }
         #rh-site .navlinks {
-          width: 100%;
-          justify-content: flex-start;
-          gap: 14px;
-          font-size: 10.5px;
+          display: none;
+        }
+        #rh-site .mobile-nav-controls {
+          display: inline-flex;
         }
         #rh-site .bento-grid {
           grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -935,6 +1146,10 @@
       }
 
       @media (max-width: 560px) {
+        #rh-site .brand-name {
+          font-size: 10.5px;
+          letter-spacing: 0.09em;
+        }
         #rh-site .btn-static {
           font-size: 10.5px;
           padding: 12px 14px;
@@ -958,6 +1173,11 @@
       </div>
 
       <header class="nav wrap">
+        <button type="button" class="brand-bar" data-view-target="inicio" aria-label="Ramírez Hoyo Abogados y Asociados, ir al inicio">
+          <img src="ICONO_ROJO.png" alt="Logo Ramírez Hoyo">
+          <span class="brand-name">Ramírez Hoyo®</span>
+        </button>
+
         <nav class="navlinks" aria-label="Navegación principal">
           <button type="button" class="nav-btn is-active" data-view-target="inicio">Inicio</button>
           <button type="button" class="nav-btn" data-view-target="areas">Áreas de litigio</button>
@@ -966,7 +1186,68 @@
           <button type="button" class="nav-btn" data-view-target="proceso">Forma de trabajo</button>
           <button type="button" class="nav-btn" data-view-target="pagos">Formas de pago</button>
         </nav>
+
+        <div class="mobile-nav-controls" aria-label="Controles de navegación móvil">
+          <button type="button" class="icon-nav-btn is-active" data-view-target="inicio" data-home-icon aria-label="Inicio" title="Inicio">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 10.5 12 3l9 7.5"></path>
+              <path d="M5.5 9.5V21h13V9.5"></path>
+            </svg>
+          </button>
+
+          <button type="button" class="icon-nav-btn burger-btn" id="rh-burger-btn" aria-expanded="false" aria-controls="rh-mobile-drawer" aria-label="Abrir menú" title="Menú">
+            <span class="burger-lines" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+          </button>
+        </div>
       </header>
+
+      <!-- Menú desplegable a pantalla completa con efecto translúcido (blur) -->
+      <div id="rh-mobile-drawer" role="dialog" aria-modal="true" aria-label="Menú de navegación">
+        <div class="drawer-top">
+          <span class="drawer-brand">
+            <img src="ICONO_ROJO.png" alt="">
+            Ramírez Hoyo®
+          </span>
+          <button type="button" class="drawer-close" id="rh-drawer-close" aria-label="Cerrar menú">✕</button>
+        </div>
+
+        <div class="drawer-groups">
+          <div>
+            <div class="drawer-group-label">Práctica jurídica</div>
+            <ul class="drawer-list">
+              <li><button type="button" class="drawer-link is-active" data-view-target="inicio"><span>Inicio</span><span>→</span></button></li>
+              <li><button type="button" class="drawer-link" data-view-target="areas"><span>Áreas de litigio</span><span>→</span></button></li>
+              <li><button type="button" class="drawer-link" data-view-target="servicios"><span>Servicios corporativos</span><span>→</span></button></li>
+              <li><button type="button" class="drawer-link" data-view-target="sector-publico"><span>Sector público</span><span>→</span></button></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="drawer-group-label">Firma y honorarios</div>
+            <ul class="drawer-list">
+              <li><button type="button" class="drawer-link" data-view-target="proceso"><span>Forma de trabajo</span><span>→</span></button></li>
+              <li><button type="button" class="drawer-link" data-view-target="pagos"><span>Formas de pago</span><span>→</span></button></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="drawer-group-label">Atención directa</div>
+            <ul class="drawer-list">
+              <li><button type="button" class="drawer-link" id="rh-drawer-consulta"><span>Solicitar asesoría</span><span>→</span></button></li>
+              <li><a class="drawer-link" href="https://wa.me/527718858632" target="_blank" rel="noopener noreferrer"><span>WhatsApp · 771 885 8632</span><span>↗</span></a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="drawer-footer">
+          <span>Pachuca, Hidalgo</span>
+          <span>Lun–Vie · 8:00–16:00</span>
+        </div>
+      </div>
 
       <main class="rh-views">
         <!-- VISTA 1: PRINCIPAL -->
@@ -1474,9 +1755,22 @@
 
     <script>
       (function () {
-        /* Navegación entre vistas (SPA) */
+        /* Navegación entre vistas (SPA) + menú móvil a pantalla completa */
         var views = document.querySelectorAll('.rh-view');
         var navButtons = document.querySelectorAll('.nav-btn');
+        var homeIcons = document.querySelectorAll('[data-home-icon]');
+        var drawerLinks = document.querySelectorAll('#rh-mobile-drawer .drawer-link[data-view-target]');
+        var drawer = document.getElementById('rh-mobile-drawer');
+        var burgerBtn = document.getElementById('rh-burger-btn');
+        var drawerCloseBtn = document.getElementById('rh-drawer-close');
+        var drawerConsultaBtn = document.getElementById('rh-drawer-consulta');
+
+        function setDrawerOpen(open) {
+          if (!drawer || !burgerBtn) return;
+          drawer.classList.toggle('is-open', open);
+          burgerBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          document.body.classList.toggle('rh-menu-open', open);
+        }
 
         function showView(viewId) {
           var target = document.getElementById('view-' + viewId);
@@ -1486,13 +1780,18 @@
           target.classList.add('is-active');
 
           navButtons.forEach(function (btn) {
-            if (btn.getAttribute('data-view-target') === viewId) {
-              btn.classList.add('is-active');
-            } else {
-              btn.classList.remove('is-active');
-            }
+            btn.classList.toggle('is-active', btn.getAttribute('data-view-target') === viewId);
           });
 
+          homeIcons.forEach(function (btn) {
+            btn.classList.toggle('is-active', viewId === 'inicio');
+          });
+
+          drawerLinks.forEach(function (btn) {
+            btn.classList.toggle('is-active', btn.getAttribute('data-view-target') === viewId);
+          });
+
+          setDrawerOpen(false);
           window.scrollTo(0, 0);
           setTimeout(notifyHeight, 40);
         }
@@ -1503,6 +1802,28 @@
             if (targetId) showView(targetId);
           });
         });
+
+        if (burgerBtn) {
+          burgerBtn.addEventListener('click', function () {
+            var isOpen = drawer && drawer.classList.contains('is-open');
+            setDrawerOpen(!isOpen);
+          });
+        }
+        if (drawerCloseBtn) drawerCloseBtn.addEventListener('click', function () { setDrawerOpen(false); });
+        if (drawer) {
+          drawer.addEventListener('click', function (ev) {
+            if (ev.target === drawer) setDrawerOpen(false);
+          });
+        }
+        if (drawerConsultaBtn) {
+          drawerConsultaBtn.addEventListener('click', function () {
+            showView('inicio');
+            setTimeout(function () {
+              var sec = document.getElementById('rh-consulta');
+              if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+            }, 60);
+          });
+        }
 
         /* Menú de correo */
         var openBtn = document.getElementById('rh-open-mail-sheet');
@@ -1553,7 +1874,10 @@
         }
         if (closeBtn) closeBtn.addEventListener('click', closeSheet);
         document.addEventListener('keydown', function (ev) {
-          if (ev.key === 'Escape') closeSheet();
+          if (ev.key === 'Escape') {
+            closeSheet();
+            setDrawerOpen(false);
+          }
         });
 
         /* Mini formulario de pre-diagnóstico -> WhatsApp */
