@@ -8,7 +8,7 @@
     <link rel="icon" type="image/png" href="ICONO_ROJO.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
     <style>
       html, body {
         margin: 0;
@@ -76,7 +76,7 @@
         min-height: 54px;
         display: flex;
         align-items: center;
-        justify-content: flex-end;
+        justify-content: flex-start;
         gap: 10px;
         padding: 0 24px;
         border-bottom: 1px solid #ededed;
@@ -91,18 +91,18 @@
       #rh-site .menu-actions {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
+        gap: 4px;
       }
 
       #rh-site .icon-nav-btn {
-        width: 42px;
-        height: 42px;
+        width: 40px;
+        height: 40px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         background: transparent;
         border: 1px solid transparent;
-        color: #154c79;
+        color: #111111;
         cursor: pointer;
         padding: 0;
         transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
@@ -114,8 +114,8 @@
       }
 
       #rh-site .burger-lines {
-        width: 24px;
-        height: 16px;
+        width: 22px;
+        height: 14px;
         display: inline-flex;
         flex-direction: column;
         justify-content: space-between;
@@ -124,14 +124,14 @@
       #rh-site .burger-lines span {
         display: block;
         width: 100%;
-        height: 3px;
+        height: 1.6px;
         background: currentColor;
         transition: transform 0.2s ease, opacity 0.2s ease;
         transform-origin: center;
       }
 
       #rh-site .burger-btn[aria-expanded="true"] .burger-lines span:nth-child(1) {
-        transform: translateY(6.5px) rotate(45deg);
+        transform: translateY(6.2px) rotate(45deg);
       }
 
       #rh-site .burger-btn[aria-expanded="true"] .burger-lines span:nth-child(2) {
@@ -139,7 +139,7 @@
       }
 
       #rh-site .burger-btn[aria-expanded="true"] .burger-lines span:nth-child(3) {
-        transform: translateY(-6.5px) rotate(-45deg);
+        transform: translateY(-6.2px) rotate(-45deg);
       }
 
       /* Menú desplegable translúcido en forma de lista */
@@ -148,10 +148,10 @@
         inset: 0;
         z-index: 250;
         display: none;
-        justify-content: flex-end;
-        background: rgba(17, 17, 17, 0.35);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
+        justify-content: flex-start;
+        background: rgba(17, 17, 17, 0.18);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
       }
 
       #rh-nav-drawer.is-open {
@@ -167,10 +167,10 @@
       #rh-nav-drawer .drawer-panel {
         width: min(390px, 100%);
         height: 100%;
-        background: rgba(255, 255, 255, 0.86);
+        background: rgba(244, 244, 246, 0.92);
         backdrop-filter: blur(20px);
         -webkit-backdrop-filter: blur(20px);
-        border-left: 1px solid rgba(17, 17, 17, 0.12);
+        border-right: 1px solid rgba(17, 17, 17, 0.1);
         padding: 20px 22px 28px;
         display: flex;
         flex-direction: column;
@@ -182,11 +182,11 @@
         align-items: center;
         justify-content: space-between;
         padding-bottom: 14px;
-        border-bottom: 1px solid rgba(17, 17, 17, 0.14);
+        border-bottom: 1px solid rgba(17, 17, 17, 0.12);
       }
 
       #rh-nav-drawer .drawer-title {
-        font: 700 12px var(--font-heading);
+        font: 500 11.5px var(--font-heading);
         letter-spacing: 0.14em;
         text-transform: uppercase;
         color: #111111;
@@ -196,9 +196,9 @@
         width: 36px;
         height: 36px;
         background: transparent;
-        border: 1px solid rgba(17, 17, 17, 0.25);
+        border: 1px solid rgba(17, 17, 17, 0.2);
         color: #111111;
-        font-size: 16px;
+        font-size: 15px;
         line-height: 1;
         cursor: pointer;
       }
@@ -210,7 +210,7 @@
       }
 
       #rh-nav-drawer .drawer-list li {
-        border-bottom: 1px solid rgba(17, 17, 17, 0.12);
+        border-bottom: 1px solid rgba(17, 17, 17, 0.1);
       }
 
       #rh-nav-drawer .drawer-item {
@@ -222,7 +222,7 @@
         background: none;
         border: 0;
         color: #111111;
-        font: 600 13px var(--font-heading);
+        font: 500 12.5px var(--font-heading);
         letter-spacing: 0.08em;
         text-transform: uppercase;
         cursor: pointer;
@@ -265,7 +265,7 @@
         border: 1px solid #111111;
         color: #111111;
         padding: 8px 14px;
-        font: 700 11px var(--font-heading);
+        font: 600 11px var(--font-heading);
         letter-spacing: 0.06em;
         text-transform: uppercase;
         cursor: pointer;
@@ -281,14 +281,15 @@
       #rh-site h1, #rh-site h2, #rh-site h3 {
         font-family: var(--font-heading);
         margin: 0;
-        font-weight: 700;
+        font-weight: 600;
         color: #111111;
       }
 
       #rh-site .copy h2, #rh-site .section-title, #rh-site .ctainner h2, #rh-site .consult-title {
-        font-size: 26px;
+        font-size: 25px;
+        font-weight: 600;
         line-height: 1.18;
-        letter-spacing: -0.025em;
+        letter-spacing: -0.02em;
         text-transform: uppercase;
         margin: 0 0 8px;
       }
@@ -377,7 +378,7 @@
         border: 0;
         border-radius: 0;
         color: #ffffff;
-        font: 700 11.5px var(--font-heading);
+        font: 600 11.5px var(--font-heading);
         letter-spacing: 0.02em;
         text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
       }
@@ -397,7 +398,7 @@
       #rh-site .bento-links .contact-link {
         font-size: inherit;
         line-height: inherit;
-        font-weight: 700;
+        font-weight: 600;
         text-decoration: underline;
         text-underline-offset: 2px;
         color: #111111;
@@ -444,7 +445,7 @@
       }
 
       #rh-site .prediag-field label {
-        font: 700 11px var(--font-heading);
+        font: 600 11px var(--font-heading);
         letter-spacing: 0.06em;
         text-transform: uppercase;
         color: #111111;
@@ -492,7 +493,7 @@
         background: #111111;
         color: #ffffff !important;
         padding: 12px 17px;
-        font: 700 11px var(--font-heading);
+        font: 600 11px var(--font-heading);
         letter-spacing: 0.06em;
         text-transform: uppercase;
         border: 1px solid #111111;
@@ -610,7 +611,7 @@
       }
 
       #rh-site .num {
-        font: 700 11px var(--font-heading);
+        font: 600 11px var(--font-heading);
         color: var(--red);
         letter-spacing: 0.15em;
       }
@@ -686,7 +687,7 @@
         display: flex;
         align-items: center;
         gap: 9px;
-        font: 700 11px var(--font-heading);
+        font: 600 11px var(--font-heading);
         letter-spacing: 0.08em;
         text-transform: uppercase;
         color: #111111;
@@ -733,7 +734,7 @@
       }
 
       #rh-site .contact-link-strong {
-        font-weight: 700;
+        font-weight: 600;
         text-decoration: underline;
         text-underline-offset: 2px;
       }
@@ -832,7 +833,7 @@
         cursor: pointer;
         display: inline-block;
         font-size: 11px;
-        font-weight: 700;
+        font-weight: 600;
         color: #111111;
         text-decoration: underline;
         text-underline-offset: 3px;
@@ -1021,7 +1022,7 @@
         #rh-site .nav {
           min-height: 52px;
           padding: 6px 14px;
-          justify-content: flex-end;
+          justify-content: flex-start;
         }
         #rh-site .bento-grid {
           grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1066,7 +1067,7 @@
           border-right: 0;
         }
         #rh-site .copy h2, #rh-site .section-title, #rh-site .ctainner h2, #rh-site .consult-title {
-          font-size: 23px;
+          font-size: 22px;
         }
       }
     </style>
@@ -1080,7 +1081,7 @@
       <header class="nav wrap">
         <div class="menu-actions" aria-label="Navegación principal">
           <button type="button" class="icon-nav-btn is-active" id="rh-home-btn" data-view-target="inicio" aria-label="Ir al inicio" title="Inicio">
-            <svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
               <path d="M3.5 13 14 4l10.5 9"></path>
               <path d="M7 11.5V23.5h4.8v-6.5h4.4v6.5H21V11.5"></path>
             </svg>
@@ -1111,7 +1112,7 @@
             <li><button type="button" class="drawer-item" data-nav-section="servicios"><span>Servicios Corporativos</span><span>→</span></button></li>
             <li><button type="button" class="drawer-item" data-nav-section="sector-publico"><span>Sector Publico</span><span>→</span></button></li>
             <li><button type="button" class="drawer-item" data-nav-section="proceso"><span>Formas de Trabajo</span><span>→</span></button></li>
-            <li><button type="button" class="drawer-item" data-nav-section="pagos"><span>Pagos</span><span>→</span></button></li>
+            <li><button type="button" class="drawer-item" data-nav-section="pagos"><span>Formas de Pago</span><span>→</span></button></li>
           </ul>
         </div>
       </div>
