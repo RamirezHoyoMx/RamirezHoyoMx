@@ -16,7 +16,7 @@
         width: 100%;
         max-width: 100%;
         background: #ffffff;
-        overflow-x: hidden;
+        overflow-x: clip;
       }
 
       body.rh-menu-open {
@@ -71,7 +71,7 @@
         object-position: center 50%;
       }
 
-      /* Navegación superior */
+      /* Navegación superior siempre visible al hacer scroll */
       #rh-site .nav {
         min-height: 54px;
         display: flex;
@@ -85,7 +85,8 @@
         -webkit-backdrop-filter: blur(10px);
         position: sticky;
         top: 0;
-        z-index: 120;
+        z-index: 260;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
       }
 
       #rh-site .menu-actions {
@@ -108,8 +109,7 @@
         transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
       }
 
-      #rh-site .icon-nav-btn:hover,
-      #rh-site .icon-nav-btn.is-active {
+      #rh-site .icon-nav-btn:hover {
         color: var(--red);
       }
 
@@ -146,7 +146,7 @@
       #rh-nav-drawer {
         position: fixed;
         inset: 0;
-        z-index: 250;
+        z-index: 320;
         display: none;
         justify-content: flex-start;
         background: rgba(17, 17, 17, 0.18);
@@ -230,7 +230,7 @@
       }
 
       #rh-nav-drawer .drawer-item:hover,
-      #rh-nav-drawer .drawer-item.is-active {
+      #rh-nav-drawer .drawer-item:not([data-nav-section="despacho"]).is-active {
         color: var(--red);
       }
 
@@ -297,6 +297,7 @@
       #rh-site .section {
         padding: 18px 0 12px;
         background: #ffffff;
+        scroll-margin-top: 68px;
       }
 
       #rh-site .copy p {
@@ -412,6 +413,7 @@
       #rh-site .consult-box {
         padding: 14px 0;
         background: #ffffff;
+        scroll-margin-top: 68px;
       }
 
       #rh-site .consult-sub {
@@ -489,6 +491,7 @@
       #rh-site .btn-static {
         display: inline-flex;
         align-items: center;
+        justify-content: center;
         gap: 10px;
         background: #111111;
         color: #ffffff !important;
@@ -498,6 +501,7 @@
         text-transform: uppercase;
         border: 1px solid #111111;
         cursor: pointer;
+        text-align: center;
       }
 
       #rh-site .btn-static .whatsapp-icon {
@@ -632,12 +636,31 @@
 
       /* Formas de pago */
       #rh-site .pay-meta {
-        margin: 10px 0 14px;
+        margin: 10px 0 12px;
         display: grid;
         gap: 4px;
         font-size: 13.5px;
         line-height: 1.5;
         color: #333333;
+      }
+
+      #rh-site .pay-helper {
+        margin: 0 0 12px;
+        font-size: 12.5px;
+        line-height: 1.5;
+        color: #555555;
+      }
+
+      #rh-site .bank-buttons-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      #rh-site .bank-copy-btn {
+        width: 100%;
+        padding: 12px 14px;
       }
 
       #rh-site .pay-actions {
@@ -666,6 +689,7 @@
         padding: 14px 0 16px;
         background: #ffffff;
         border-top: 1px solid #ededed;
+        scroll-margin-top: 68px;
       }
 
       #rh-site .contactlist {
@@ -1060,6 +1084,9 @@
           font-size: 10.5px;
           padding: 12px 14px;
         }
+        #rh-site .bank-buttons-grid {
+          grid-template-columns: 1fr;
+        }
         #rh-site .grid-2 {
           grid-template-columns: 1fr;
         }
@@ -1080,7 +1107,7 @@
 
       <header class="nav wrap">
         <div class="menu-actions" aria-label="Navegación principal">
-          <button type="button" class="icon-nav-btn is-active" id="rh-home-btn" data-view-target="inicio" aria-label="Ir al inicio" title="Inicio">
+          <button type="button" class="icon-nav-btn" id="rh-home-btn" data-view-target="inicio" aria-label="Ir al inicio" title="Inicio">
             <svg viewBox="0 0 28 28" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
               <path d="M3.5 13 14 4l10.5 9"></path>
               <path d="M7 11.5V23.5h4.8v-6.5h4.4v6.5H21V11.5"></path>
@@ -1482,20 +1509,52 @@
                 </article>
 
                 <article class="card">
-                  <span class="num">SPEI · CUENTA PRINCIPAL</span>
-                  <h3>Transferencia bancaria (Banamex)</h3>
+                  <span class="num">SPEI · CUENTAS HABILITADAS</span>
+                  <h3>Transferencias Bancarias</h3>
                   <div class="pay-meta">
                     <div><strong>Beneficiario:</strong> Jorge Eduardo Ramírez Hoyo</div>
-                    <div><strong>CLABE interbancaria:</strong> <span id="rh-clabe-value">002290902071959274</span></div>
                     <div><strong>Concepto sugerido:</strong> El indicado por el despacho.</div>
                   </div>
-                  <div class="pay-actions">
-                    <button type="button" class="btn-static rh-copy-clabe-btn" id="rh-copy-clabe" data-clabe="002290902071959274">
+                  <p class="pay-helper">Da clic en el banco de tu preferencia para copiar la CLABE Interbancaria.</p>
+                  <div class="bank-buttons-grid">
+                    <button type="button" class="btn-static rh-copy-clabe-btn bank-copy-btn" data-bank="BANAMEX" data-clabe="002290902071959274">
                       <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false" style="display:inline-block; flex:none; fill:none; stroke:#FF2602; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;">
                         <rect x="9" y="9" width="11" height="11" rx="2"/>
                         <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
                       </svg>
-                      PAGAR CON BANAMEX
+                      <span>COPIAR CLABE BANAMEX</span>
+                    </button>
+
+                    <button type="button" class="btn-static rh-copy-clabe-btn bank-copy-btn" data-bank="SANTANDER" data-clabe="014290568632290254">
+                      <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false" style="display:inline-block; flex:none; fill:none; stroke:#FF2602; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;">
+                        <rect x="9" y="9" width="11" height="11" rx="2"/>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                      </svg>
+                      <span>COPIAR CLABE SANTANDER</span>
+                    </button>
+
+                    <button type="button" class="btn-static rh-copy-clabe-btn bank-copy-btn" data-bank="MERCADO PAGO W" data-clabe="722969020540264404">
+                      <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false" style="display:inline-block; flex:none; fill:none; stroke:#FF2602; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;">
+                        <rect x="9" y="9" width="11" height="11" rx="2"/>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                      </svg>
+                      <span>COPIAR CLABE MERCADO PAGO W</span>
+                    </button>
+
+                    <button type="button" class="btn-static rh-copy-clabe-btn bank-copy-btn" data-bank="BANORTE" data-clabe="072580013490705340">
+                      <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false" style="display:inline-block; flex:none; fill:none; stroke:#FF2602; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;">
+                        <rect x="9" y="9" width="11" height="11" rx="2"/>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                      </svg>
+                      <span>COPIAR CLABE BANORTE</span>
+                    </button>
+
+                    <button type="button" class="btn-static rh-copy-clabe-btn bank-copy-btn" data-bank="BBVA MEXICO" data-clabe="012290015566332623">
+                      <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false" style="display:inline-block; flex:none; fill:none; stroke:#FF2602; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;">
+                        <rect x="9" y="9" width="11" height="11" rx="2"/>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                      </svg>
+                      <span>COPIAR CLABE BBVA MEXICO</span>
                     </button>
                   </div>
                 </article>
@@ -1789,16 +1848,19 @@
           });
         }
 
-        /* Copiar CLABE */
+        /* Copiar CLABE por banco */
         document.querySelectorAll('.rh-copy-clabe-btn').forEach(function (btn) {
           btn.addEventListener('click', function () {
-            var clabe = btn.getAttribute('data-clabe') || '002290902071959274';
+            var clabe = btn.getAttribute('data-clabe') || '';
+            var bank = btn.getAttribute('data-bank') || 'BANCO';
+            var labelEl = btn.querySelector('span');
+            var original = labelEl ? labelEl.textContent : ('COPIAR CLABE ' + bank);
+
             var done = function () {
-              var textNodes = Array.prototype.filter.call(btn.childNodes, function (n) { return n.nodeType === 3; });
-              var targetNode = textNodes[textNodes.length - 1];
-              var original = targetNode ? targetNode.nodeValue : 'PAGAR CON BANAMEX';
-              if (targetNode) targetNode.nodeValue = ' CLABE COPIADA';
-              setTimeout(function () { if (targetNode) targetNode.nodeValue = original; }, 2000);
+              if (labelEl) labelEl.textContent = bank + ' COPIADA';
+              setTimeout(function () {
+                if (labelEl) labelEl.textContent = original;
+              }, 2000);
             };
             if (navigator.clipboard && navigator.clipboard.writeText) {
               navigator.clipboard.writeText(clabe).then(done).catch(function () { fallbackCopy(clabe, done); });
